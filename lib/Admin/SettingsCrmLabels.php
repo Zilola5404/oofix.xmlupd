@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Admin;
+namespace Oofix\Xmlupd\Admin;
 
 use Bitrix\Crm\Model\Dynamic\TypeTable;
 use Bitrix\Crm\RequisiteTable;

@@ -1,10 +1,11 @@
 <?php
 
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Admin\ModuleAccess;
-use Ooofix\Xmlupd\Admin\SettingsPageController;
+use Oofix\Xmlupd\Admin\ModuleAccess;
+use Oofix\Xmlupd\Admin\SettingsPageController;
+use Oofix\Xmlupd\Admin\SettingsPageRenderer;
 
-$module_id = 'ooofix.xmlupd';
+$module_id = 'oofix.xmlupd';
 
 Loader::includeModule('main');
 
@@ -19,6 +20,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && $APPLICATION->GetGroupRight($module
 }
 
 ModuleAccess::ensureModuleLoaded();
+
+SettingsPageRenderer::registerAdminAssets();
 
 SettingsPageController::renderPage([
     'layout'  => 'admin',

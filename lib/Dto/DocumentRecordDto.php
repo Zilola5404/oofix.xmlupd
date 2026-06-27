@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Dto;
+namespace Oofix\Xmlupd\Dto;
 
 /** Запись реестра документов. XMLDOC-27 */
 final class DocumentRecordDto

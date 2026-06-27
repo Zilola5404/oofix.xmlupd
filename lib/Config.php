@@ -1,8 +1,8 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
-use Ooofix\Xmlupd\Contract\ConfigInterface;
+use Oofix\Xmlupd\Contract\ConfigInterface;
 
 /** Настройки модуля из b_option (фасад над ConfigInterface). */
 class Config

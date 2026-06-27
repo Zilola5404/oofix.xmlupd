@@ -1,18 +1,18 @@
 <?php
 
-namespace Ooofix\Xmlupd\Bp;
+namespace Oofix\Xmlupd\Bp;
 
-use Ooofix\Xmlupd\DataCollector;
-use Ooofix\Xmlupd\GenerateService;
-use Ooofix\Xmlupd\Dto\EntityContextDto;
-use Ooofix\Xmlupd\Dto\GenerateRequestDto;
+use Oofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\GenerateService;
+use Oofix\Xmlupd\Dto\EntityContextDto;
+use Oofix\Xmlupd\Dto\GenerateRequestDto;
 
 /**
  * Запуск генерации УПД из PHP-кода бизнес-процесса.
  * Рекомендуется activity «Сформировать УПД (XML)» в дизайнере роботов (v1.3.0+).
  *
  * Пример:
- * \Ooofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
+ * \Oofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
  */
 class Runner
 {
@@ -28,8 +28,8 @@ class Runner
 
     public static function run(string $entityType, int $entityId): array
     {
-        if (!\Bitrix\Main\Loader::includeModule('ooofix.xmlupd')) {
-            return ['success' => false, 'message' => 'Модуль ooofix.xmlupd не установлен'];
+        if (!\Bitrix\Main\Loader::includeModule('oofix.xmlupd')) {
+            return ['success' => false, 'message' => 'Модуль oofix.xmlupd не установлен'];
         }
 
         $service = new GenerateService();

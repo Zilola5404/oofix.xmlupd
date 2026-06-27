@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Documents\Upd;
+namespace Oofix\Xmlupd\Documents\Upd;
 
-use Ooofix\Xmlupd\Config;
-use Ooofix\Xmlupd\Contract\DocumentBuilderInterface;
-use Ooofix\Xmlupd\Xml\XmlFormatter;
+use Oofix\Xmlupd\Config;
+use Oofix\Xmlupd\Contract\DocumentBuilderInterface;
+use Oofix\Xmlupd\Xml\XmlFormatter;
 
 /** Сборка и валидация УПД — реализация DocumentBuilderInterface */
 class UpdBuilder implements DocumentBuilderInterface

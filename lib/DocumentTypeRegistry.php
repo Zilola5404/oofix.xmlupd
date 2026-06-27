@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use Bitrix\Crm\Integration\BizProc\Document\Dynamic;
 use Bitrix\Crm\Integration\BizProc\Document\SmartInvoice;

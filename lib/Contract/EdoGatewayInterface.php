@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Contract;
+namespace Oofix\Xmlupd\Contract;
 
 /** Заглушка под ЭДО — реализация на этапе 2+ */
 interface EdoGatewayInterface

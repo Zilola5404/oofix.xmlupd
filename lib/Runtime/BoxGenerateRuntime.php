@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Runtime;
+namespace Oofix\Xmlupd\Runtime;
 
-use Ooofix\Xmlupd\Crm\CrmEntityWriter;
-use Ooofix\Xmlupd\DataCollector;
-use Ooofix\Xmlupd\FileSaver;
+use Oofix\Xmlupd\Crm\CrmEntityWriter;
+use Oofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\FileSaver;
 
 /** Runtime генерации УПД для коробочной установки Bitrix24. */
 final class BoxGenerateRuntime extends AbstractGenerateRuntime

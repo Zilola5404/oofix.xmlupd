@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
 use Bitrix\Main\Config\Option;
-use Ooofix\Xmlupd\Cloud\Crm\SmartInvoiceTypeResolver;
-use Ooofix\Xmlupd\Environment\PortalEnvironment;
+use Oofix\Xmlupd\Cloud\Crm\SmartInvoiceTypeResolver;
+use Oofix\Xmlupd\Environment\PortalEnvironment;
 
 /** Определение окружения и post-install настройки (коробка / облако). */
 final class InstallEnvironment

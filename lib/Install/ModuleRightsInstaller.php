@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
 use Bitrix\Main\Application;
 

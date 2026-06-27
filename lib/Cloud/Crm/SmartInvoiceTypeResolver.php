@@ -1,11 +1,11 @@
 <?php
 
-namespace Ooofix\Xmlupd\Cloud\Crm;
+namespace Oofix\Xmlupd\Cloud\Crm;
 
 use Bitrix\Crm\Model\Dynamic\TypeTable;
 use Bitrix\Main\Config\Option;
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\ModuleInfo;
 
 /** Поиск entityTypeId СП «Счета» (на облаке ID часто ≠ 31). */
 final class SmartInvoiceTypeResolver

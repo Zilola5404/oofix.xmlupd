@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 /** Понятные сообщения пользователю при незаполненных данных */
 final class ValidationMessages

@@ -28,12 +28,12 @@
     }
 
     function getDefaultAjaxUrl() {
-        return getSiteDir() + 'local/modules/ooofix.xmlupd/ajax/generate.php';
+        return getSiteDir() + 'local/modules/oofix.xmlupd/ajax/generate.php';
     }
 
     function getSessid() {
-        if (window.OOOFIX_XMLUPD_CONFIG && window.OOOFIX_XMLUPD_CONFIG.sessid) {
-            return window.OOOFIX_XMLUPD_CONFIG.sessid;
+        if (window.OOFIX_XMLUPD_CONFIG && window.OOFIX_XMLUPD_CONFIG.sessid) {
+            return window.OOFIX_XMLUPD_CONFIG.sessid;
         }
         if (window.BX && typeof BX.bitrix_sessid === 'function') {
             return BX.bitrix_sessid();
@@ -51,7 +51,7 @@
             return { entityType: 'deal', entityId: parseInt(dealMatch[1], 10) };
         }
 
-        var smartTypeId = (window.OOOFIX_XMLUPD_CONFIG && window.OOOFIX_XMLUPD_CONFIG.smartTypeId) || 31;
+        var smartTypeId = (window.OOFIX_XMLUPD_CONFIG && window.OOFIX_XMLUPD_CONFIG.smartTypeId) || 31;
         var smartRe = new RegExp('/crm/type/' + smartTypeId + '/details/(\\d+)');
         var smartMatch = full.match(smartRe);
         if (smartMatch && parseInt(smartMatch[1], 10) > 0) {
@@ -88,7 +88,7 @@
                 return { entityType: 'deal', entityId: entityId };
             }
 
-            var smartTypeId = (window.OOOFIX_XMLUPD_CONFIG && window.OOOFIX_XMLUPD_CONFIG.smartTypeId) || 0;
+            var smartTypeId = (window.OOFIX_XMLUPD_CONFIG && window.OOFIX_XMLUPD_CONFIG.smartTypeId) || 0;
             if (smartTypeId > 0 && entityTypeId === smartTypeId) {
                 return { entityType: 'smart_invoice', entityId: entityId };
             }
@@ -98,7 +98,7 @@
     }
 
     function resolveConfig() {
-        var base = window.OOOFIX_XMLUPD_CONFIG || {};
+        var base = window.OOFIX_XMLUPD_CONFIG || {};
         var parsed = parseEntityFromUrl() || parseEntityFromCrmEditor();
 
         if (!parsed && base.entityType && base.entityId > 0) {
@@ -139,8 +139,8 @@
         if (window.BX && typeof BX.create === 'function') {
             return BX.create('button', {
                 props: {
-                    id: 'ooofix-xmlupd-settings-btn',
-                    className: 'ui-btn ui-btn-light-border ui-btn-sm ooofix-xmlupd-settings-toolbar',
+                    id: 'oofix-xmlupd-settings-btn',
+                    className: 'ui-btn ui-btn-light-border ui-btn-sm oofix-xmlupd-settings-toolbar',
                     type: 'button',
                     title: label,
                 },
@@ -154,9 +154,9 @@
         }
 
         var btn = document.createElement('button');
-        btn.id = 'ooofix-xmlupd-settings-btn';
+        btn.id = 'oofix-xmlupd-settings-btn';
         btn.type = 'button';
-        btn.className = 'ui-btn ui-btn-light-border ui-btn-sm ooofix-xmlupd-settings-toolbar';
+        btn.className = 'ui-btn ui-btn-light-border ui-btn-sm oofix-xmlupd-settings-toolbar';
         btn.textContent = label;
         btn.title = label;
         btn.addEventListener('click', function () {
@@ -192,7 +192,7 @@
     }
 
     function removeLegacyFloatingButtons() {
-        document.querySelectorAll('#ooofix-xmlupd-generate-btn-float, .ooofix-xmlupd-generate-floating').forEach(function (el) {
+        document.querySelectorAll('#oofix-xmlupd-generate-btn-float, .oofix-xmlupd-generate-floating').forEach(function (el) {
             el.remove();
         });
     }
@@ -201,8 +201,8 @@
         if (window.BX && typeof BX.create === 'function') {
             return BX.create('button', {
                 props: {
-                    id: 'ooofix-xmlupd-generate-btn',
-                    className: 'ui-btn ui-btn-primary ui-btn-sm ooofix-xmlupd-generate-toolbar',
+                    id: 'oofix-xmlupd-generate-btn',
+                    className: 'ui-btn ui-btn-primary ui-btn-sm oofix-xmlupd-generate-toolbar',
                     type: 'button',
                     title: cfg.generateLabel || 'Сформировать УПД',
                 },
@@ -216,9 +216,9 @@
         }
 
         var btn = document.createElement('button');
-        btn.id = 'ooofix-xmlupd-generate-btn';
+        btn.id = 'oofix-xmlupd-generate-btn';
         btn.type = 'button';
-        btn.className = 'ui-btn ui-btn-primary ui-btn-sm ooofix-xmlupd-generate-toolbar';
+        btn.className = 'ui-btn ui-btn-primary ui-btn-sm oofix-xmlupd-generate-toolbar';
         btn.textContent = cfg.generateLabel || 'Сформировать УПД';
         btn.title = cfg.generateLabel || 'Сформировать УПД';
         btn.addEventListener('click', function () {
@@ -333,8 +333,8 @@
     function injectButton(cfg) {
         removeLegacyFloatingButtons();
 
-        var hasGenerate = !!document.getElementById('ooofix-xmlupd-generate-btn');
-        var hasSettings = !!document.getElementById('ooofix-xmlupd-settings-btn');
+        var hasGenerate = !!document.getElementById('oofix-xmlupd-generate-btn');
+        var hasSettings = !!document.getElementById('oofix-xmlupd-settings-btn');
         if (hasGenerate && (!cfg.canSettings || hasSettings)) {
             return true;
         }
@@ -398,8 +398,8 @@
             return;
         }
 
-        window.OOOFIX_XMLUPD_CONFIG = cfg;
-        window.OOOFIX_XMLUPD_JS_VERSION = SCRIPT_VERSION;
+        window.OOFIX_XMLUPD_CONFIG = cfg;
+        window.OOFIX_XMLUPD_JS_VERSION = SCRIPT_VERSION;
 
         if (window.BX && typeof BX.ready === 'function') {
             BX.ready(function () {

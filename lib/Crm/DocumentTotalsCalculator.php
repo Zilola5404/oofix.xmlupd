@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Crm;
+namespace Oofix\Xmlupd\Crm;
 
 /**
  * ����� ��������� ��� (����� ��������).

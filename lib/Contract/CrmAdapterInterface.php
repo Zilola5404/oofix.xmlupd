@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Contract;
+namespace Oofix\Xmlupd\Contract;
 
 /**
  * Абстракция CRM для коробки и облака. XMLDOC-26

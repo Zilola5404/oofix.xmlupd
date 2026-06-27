@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
 use Bitrix\Main\Config\Option;
 use Bitrix\Main\ModuleManager;
@@ -15,9 +15,28 @@ final class LegacyModuleMigration
     private static function legacyModuleIds(): array
     {
         return [
+            'ooofix' . '.' . 'xmlupd',
             'ooofix' . '.' . 'vendor' . '.' . 'xml',
             'vendor' . '.' . 'xmldoc',
         ];
+    }
+
+    /**
+     * Переименование MODULE_ID ooofix.xmlupd → oofix.xmlupd (2.0.6+).
+     */
+    public static function migrateModuleIdentity(string $targetModuleId): void
+    {
+        $previousId = 'ooofix' . '.' . 'xmlupd';
+        if ($previousId === $targetModuleId || !ModuleManager::isModuleInstalled($previousId)) {
+            return;
+        }
+
+        if (!ModuleManager::isModuleInstalled($targetModuleId)) {
+            ModuleManager::registerModule($targetModuleId);
+        }
+
+        self::migrateOptions($targetModuleId);
+        ModuleManager::unRegisterModule($previousId);
     }
 
     public static function migrateOptions(string $targetModuleId): void
@@ -28,13 +47,13 @@ final class LegacyModuleMigration
         }
 
         include $defaultsFile;
-        if (empty($ooofix_xmlupd_default_option) || !is_array($ooofix_xmlupd_default_option)) {
+        if (empty($oofix_xmlupd_default_option) || !is_array($oofix_xmlupd_default_option)) {
             return;
         }
 
-        $marker = '__OOOFIX_XMLUPD_UNSET__';
+        $marker = '__OOFIX_XMLUPD_UNSET__';
 
-        foreach (array_keys($ooofix_xmlupd_default_option) as $name) {
+        foreach (array_keys($oofix_xmlupd_default_option) as $name) {
             if (Option::get($targetModuleId, $name, $marker) !== $marker) {
                 continue;
             }
@@ -53,9 +72,14 @@ final class LegacyModuleMigration
     {
         foreach ([
             '/bitrix/js/vendor/xmldoc',
+            '/bitrix/js/ooofix/xmlupd',
+            '/bitrix/css/ooofix/xmlupd',
             '/bitrix/css/ooofix/vendorxml',
+            '/crm/ooofix_xmlupd',
             '/local/activities/xmldocgenerateupd',
             '/bitrix/activities/xmldocgenerateupd',
+            '/local/activities/ooofixxmlupdgenerate',
+            '/bitrix/activities/ooofixxmlupdgenerate',
         ] as $relPath) {
             $path = $_SERVER['DOCUMENT_ROOT'] . $relPath;
             if (is_dir($path)) {
@@ -67,6 +91,8 @@ final class LegacyModuleMigration
             'vendor_xml_generate.php',
             'ooofix_vendor_xml_generate.php',
             'ooofix_vendor_xml_settings_api.php',
+            'ooofix_xmlupd_generate.php',
+            'ooofix_xmlupd_settings_api.php',
         ] as $toolName) {
             $path = $_SERVER['DOCUMENT_ROOT'] . '/bitrix/tools/' . $toolName;
             if (is_file($path)) {
@@ -86,6 +112,7 @@ final class LegacyModuleMigration
 
     public static function run(string $targetModuleId): void
     {
+        self::migrateModuleIdentity($targetModuleId);
         self::migrateOptions($targetModuleId);
         self::unregisterLegacyModules();
     }

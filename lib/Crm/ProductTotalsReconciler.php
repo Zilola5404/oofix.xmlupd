@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Crm;
+namespace Oofix\Xmlupd\Crm;
 
 /**
  * @deprecated Строки не масштабируются — цены берутся из CRM как есть.

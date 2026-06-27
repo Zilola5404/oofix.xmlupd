@@ -1,14 +1,14 @@
 <?php
 
-namespace Ooofix\Xmlupd\Http;
+namespace Oofix\Xmlupd\Http;
 
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\CrmPermissions;
-use Ooofix\Xmlupd\DataCollector;
-use Ooofix\Xmlupd\GenerateResult;
-use Ooofix\Xmlupd\Dto\GenerateRequestDto;
-use Ooofix\Xmlupd\Dto\EntityContextDto;
-use Ooofix\Xmlupd\GenerateService;
+use Oofix\Xmlupd\CrmPermissions;
+use Oofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\GenerateResult;
+use Oofix\Xmlupd\Dto\GenerateRequestDto;
+use Oofix\Xmlupd\Dto\EntityContextDto;
+use Oofix\Xmlupd\GenerateService;
 
 /** Общая логика AJAX-генерации УПД */
 class GenerateEndpoint
@@ -20,8 +20,8 @@ class GenerateEndpoint
             return GenerateResult::fail(['Сессия истекла. Обновите страницу.'])->toArray();
         }
 
-        if (!Loader::includeModule('ooofix.xmlupd') || !Loader::includeModule('crm')) {
-            return GenerateResult::fail(['Модуль ooofix.xmlupd или CRM не установлен'])->toArray();
+        if (!Loader::includeModule('oofix.xmlupd') || !Loader::includeModule('crm')) {
+            return GenerateResult::fail(['Модуль oofix.xmlupd или CRM не установлен'])->toArray();
         }
 
         $entityType = (string)($_POST['entityType'] ?? $_REQUEST['entityType'] ?? '');

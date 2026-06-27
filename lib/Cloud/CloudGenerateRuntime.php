@@ -1,11 +1,11 @@
 <?php
 
-namespace Ooofix\Xmlupd\Cloud;
+namespace Oofix\Xmlupd\Cloud;
 
-use Ooofix\Xmlupd\DataCollector;
-use Ooofix\Xmlupd\FileSaver;
-use Ooofix\Xmlupd\Runtime\AbstractGenerateRuntime;
-use Ooofix\Xmlupd\Cloud\Crm\CloudCrmEntityWriter;
+use Oofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\FileSaver;
+use Oofix\Xmlupd\Runtime\AbstractGenerateRuntime;
+use Oofix\Xmlupd\Cloud\Crm\CloudCrmEntityWriter;
 
 /** Runtime генерации УПД для облачного Bitrix24. */
 final class CloudGenerateRuntime extends AbstractGenerateRuntime

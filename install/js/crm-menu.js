@@ -1,8 +1,8 @@
 (function (window, document) {
     'use strict';
 
-    var MENU_ITEM_ID = 'OOOFIX_XMLUPD';
-    var MENU_URL = '/crm/ooofix_xmlupd/settings/';
+    var MENU_ITEM_ID = 'OOFIX_XMLUPD';
+    var MENU_URL = '/crm/oofix_xmlupd/settings/';
     var MENU_NAME = 'XML Документы';
 
     function getSiteDir() {
@@ -19,7 +19,7 @@
 
     function menuExists() {
         return !!document.querySelector('[data-id="' + MENU_ITEM_ID + '"]')
-            || !!document.querySelector('a[href*="/crm/ooofix_xmlupd/"]')
+            || !!document.querySelector('a[href*="/crm/oofix_xmlupd/"]')
             || !!document.querySelector('a[href*="/crm/xml_documents/"]')
             || !!document.querySelector('a[href*="/xml_documents/"]');
     }

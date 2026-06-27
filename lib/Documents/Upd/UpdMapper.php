@@ -1,12 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd\Documents\Upd;
+namespace Oofix\Xmlupd\Documents\Upd;
 
-use Ooofix\Xmlupd\Address\RegionCodeResolver;
-use Ooofix\Xmlupd\Address\AddressComponentParser;
-use Ooofix\Xmlupd\Config;
-use Ooofix\Xmlupd\Crm\DocumentTotalsCalculator;
-use Ooofix\Xmlupd\Crm\ProductAmountCalculator;
+use Oofix\Xmlupd\Address\RegionCodeResolver;
+use Oofix\Xmlupd\Address\AddressComponentParser;
+use Oofix\Xmlupd\Config;
+use Oofix\Xmlupd\Crm\DocumentTotalsCalculator;
+use Oofix\Xmlupd\Crm\ProductAmountCalculator;
 
 /** Преобразует собранные данные CRM в плоскую структуру для XmlWriter */
 class UpdMapper

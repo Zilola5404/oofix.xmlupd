@@ -1,8 +1,8 @@
 <?php
 
-namespace Ooofix\Xmlupd\Edo;
+namespace Oofix\Xmlupd\Edo;
 
-use Ooofix\Xmlupd\Contract\EdoGatewayInterface;
+use Oofix\Xmlupd\Contract\EdoGatewayInterface;
 
 /** Заглушка: отправка в ЭДО будет на этапе 2 */
 class NullEdoGateway implements EdoGatewayInterface

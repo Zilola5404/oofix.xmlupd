@@ -1,18 +1,18 @@
 <?php
 
-namespace Ooofix\Xmlupd\Controller;
+namespace Oofix\Xmlupd\Controller;
 
 use Bitrix\Main\Engine\Controller;
 use Bitrix\Main\Engine\ActionFilter;
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\CrmPermissions;
-use Ooofix\Xmlupd\DataCollector;
-use Ooofix\Xmlupd\GenerateResult;
-use Ooofix\Xmlupd\Dto\EntityContextDto;
-use Ooofix\Xmlupd\Dto\GenerateRequestDto;
-use Ooofix\Xmlupd\GenerateService;
+use Oofix\Xmlupd\CrmPermissions;
+use Oofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\GenerateResult;
+use Oofix\Xmlupd\Dto\EntityContextDto;
+use Oofix\Xmlupd\Dto\GenerateRequestDto;
+use Oofix\Xmlupd\GenerateService;
 
-/** AJAX: ooofix.xmlupd:upd.generate */
+/** AJAX: oofix.xmlupd:upd.generate */
 class Upd extends Controller
 {
     public function configureActions(): array
@@ -29,8 +29,8 @@ class Upd extends Controller
 
     public function generateAction(string $entityType, int $entityId): array
     {
-        if (!Loader::includeModule('ooofix.xmlupd') || !Loader::includeModule('crm')) {
-            return GenerateResult::fail(['Модуль ooofix.xmlupd или CRM не установлен'])->toArray();
+        if (!Loader::includeModule('oofix.xmlupd') || !Loader::includeModule('crm')) {
+            return GenerateResult::fail(['Модуль oofix.xmlupd или CRM не установлен'])->toArray();
         }
 
         if (!CrmPermissions::canGenerate($entityType, $entityId)) {

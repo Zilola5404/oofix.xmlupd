@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Xml;
+namespace Oofix\Xmlupd\Xml;
 
 use DOMDocument;
 

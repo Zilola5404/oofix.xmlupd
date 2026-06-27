@@ -3,11 +3,11 @@
 require dirname(__DIR__) . '/bootstrap.php';
 
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Admin\ModuleAccess;
-use Ooofix\Xmlupd\Admin\SettingsPageController;
-use Ooofix\Xmlupd\Admin\SettingsPageRenderer;
-use Ooofix\Xmlupd\ModuleInfo;
-use Ooofix\Xmlupd\Portal\PortalPageController;
+use Oofix\Xmlupd\Admin\ModuleAccess;
+use Oofix\Xmlupd\Admin\SettingsPageController;
+use Oofix\Xmlupd\Admin\SettingsPageRenderer;
+use Oofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Portal\PortalPageController;
 
 if (SettingsPageRenderer::isSidePanelRequest()) {
     if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {

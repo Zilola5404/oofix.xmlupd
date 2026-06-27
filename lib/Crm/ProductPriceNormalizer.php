@@ -1,8 +1,8 @@
 <?php
 
-namespace Ooofix\Xmlupd\Crm;
+namespace Oofix\Xmlupd\Crm;
 
-use Ooofix\Xmlupd\Config;
+use Oofix\Xmlupd\Config;
 
 /**
  * Нормализация цен товарной строки CRM → суммы для УПД.

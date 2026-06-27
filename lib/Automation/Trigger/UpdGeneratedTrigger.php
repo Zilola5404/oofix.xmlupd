@@ -1,9 +1,9 @@
 <?php
 
-namespace Ooofix\Xmlupd\Automation\Trigger;
+namespace Oofix\Xmlupd\Automation\Trigger;
 
 use Bitrix\Main\Localization\Loc;
-use Ooofix\Xmlupd\Automation\TriggerRegistry;
+use Oofix\Xmlupd\Automation\TriggerRegistry;
 
 Loc::loadMessages(__FILE__);
 
@@ -17,12 +17,12 @@ final class UpdGeneratedTrigger extends BaseXmlupdTrigger
 
     public static function getName(): string
     {
-        return Loc::getMessage('OOOFIX_XMLUPD_TRIGGER_UPD_GENERATED') ?: 'УПД сформирован';
+        return Loc::getMessage('OOFIX_XMLUPD_TRIGGER_UPD_GENERATED') ?: 'УПД сформирован';
     }
 
     public static function getDescription(): string
     {
-        return Loc::getMessage('OOOFIX_XMLUPD_TRIGGER_UPD_GENERATED_DESC')
+        return Loc::getMessage('OOFIX_XMLUPD_TRIGGER_UPD_GENERATED_DESC')
             ?: 'Срабатывает после успешной генерации XML УПД';
     }
 }

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 /** Статусы документа в реестре (подготовка к ЭДО) */
 final class DocumentStatus

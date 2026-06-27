@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use Bitrix\Main\Application;
 use Bitrix\Main\Type\DateTime;
-use Ooofix\Xmlupd\Internal\Db;
+use Oofix\Xmlupd\Internal\Db;
 
 /** Реестр версий документов b_xmldoc_document (метаданные + file_id каждой версии) */
 class DocumentRegistry

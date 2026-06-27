@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Crm;
+namespace Oofix\Xmlupd\Crm;
 
 use Bitrix\Main\Loader;
 
@@ -19,7 +19,7 @@ final class DiskStorage
         string $content,
         int $entityTypeId,
         int $entityId,
-        string $moduleId = 'ooofix.xmlupd'
+        string $moduleId = 'oofix.xmlupd'
     ): array {
         $diskFileId = self::uploadToEntityDisk($storageName, $content, $entityTypeId, $entityId);
         if ($diskFileId > 0) {

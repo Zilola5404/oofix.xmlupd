@@ -1,25 +1,25 @@
 <?php
 
-namespace Ooofix\Xmlupd\Event;
+namespace Oofix\Xmlupd\Event;
 
 use Bitrix\Main\Loader;
 use Bitrix\Main\Localization\Loc;
-use Ooofix\Xmlupd\Admin\ModuleAccess;
-use Ooofix\Xmlupd\ModuleInfo;
-use Ooofix\Xmlupd\Portal\PortalRoutes;
+use Oofix\Xmlupd\Admin\ModuleAccess;
+use Oofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Portal\PortalRoutes;
 
 /** Пункт в горизонтальном меню CRM (ведёт в раздел портала). */
 final class CrmMenu
 {
-    public const ITEM_ID = 'OOOFIX_XMLUPD';
-    public const MENU_ID = 'menu_crm_ooofix_xmlupd';
+    public const ITEM_ID = 'OOFIX_XMLUPD';
+    public const MENU_ID = 'menu_crm_oofix_xmlupd';
 
     /** @param array<int, array<string, mixed>> $items */
     public static function onAfterCrmControlPanelBuild(array &$items): void
     {
         ModuleAccess::ensureModuleLoaded();
 
-        if (!Loader::includeModule('ooofix.xmlupd') || !ModuleAccess::canRead()) {
+        if (!Loader::includeModule('oofix.xmlupd') || !ModuleAccess::canRead()) {
             return;
         }
 
@@ -34,8 +34,8 @@ final class CrmMenu
         $items[] = [
             'ID'      => self::ITEM_ID,
             'MENU_ID' => self::MENU_ID,
-            'NAME'    => Loc::getMessage('OOOFIX_XMLUPD_CRM_MENU_NAME') ?: 'XML Документы',
-            'TITLE'   => Loc::getMessage('OOOFIX_XMLUPD_CRM_MENU_TITLE') ?: ModuleInfo::MODULE_TITLE,
+            'NAME'    => Loc::getMessage('OOFIX_XMLUPD_CRM_MENU_NAME') ?: 'XML Документы',
+            'TITLE'   => Loc::getMessage('OOFIX_XMLUPD_CRM_MENU_TITLE') ?: ModuleInfo::MODULE_TITLE,
             'URL'     => PortalRoutes::settings(),
             'SORT'    => 1450,
         ];

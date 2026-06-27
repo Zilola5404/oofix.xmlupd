@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
-use Ooofix\Xmlupd\Dto\EntityContextDto;
-use Ooofix\Xmlupd\Dto\GenerateRequestDto;
-use Ooofix\Xmlupd\Runtime\RuntimeFactory;
+use Oofix\Xmlupd\Dto\EntityContextDto;
+use Oofix\Xmlupd\Dto\GenerateRequestDto;
+use Oofix\Xmlupd\Runtime\RuntimeFactory;
 
 /** Оркестратор: делегирует генерацию runtime коробки или облака. */
 class GenerateService

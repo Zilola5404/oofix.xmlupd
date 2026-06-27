@@ -7,7 +7,7 @@ D7-модуль для коробочного Битрикс24.
 ## Быстрый старт (v1.4.0)
 
 1. Установите модуль → **Обновить** до 1.4.0
-2. Настройки: `/bitrix/admin/settings.php?mid=ooofix.xmlupd` (entityTypeId СП = 31 по умолчанию)
+2. Настройки: `/bitrix/admin/settings.php?mid=oofix.xmlupd` (entityTypeId СП = 31 по умолчанию)
 3. Заполните **Мои реквизиты** и реквизиты компании-покупателя
 4. Откройте сделку → **Сформировать УПД**
 5. Робот CRM: действие **Сформировать УПД (XML)**
@@ -15,7 +15,7 @@ D7-модуль для коробочного Битрикс24.
 
 ## Установка
 
-1. Скопируйте папку `local/modules/ooofix.xmlupd` в корень сайта Битрикс.
+1. Скопируйте папку `local/modules/oofix.xmlupd` в корень сайта Битрикс.
 2. Откройте в админке: **Marketplace → Установленные решения**  
    или прямой URL: `/bitrix/admin/partner_modules.php?lang=ru`
 3. Найдите модуль **«Генерация XML (УПД)»** в списке локальных решений.
@@ -27,7 +27,7 @@ D7-модуль для коробочного Битрикс24.
 
 **Настройки → Настройки продукта → Настройки модулей → Генерация XML (УПД)**
 
-Прямой URL: `/bitrix/admin/settings.php?mid=ooofix.xmlupd&lang=ru`
+Прямой URL: `/bitrix/admin/settings.php?mid=oofix.xmlupd&lang=ru`
 
 Заполните:
 
@@ -39,7 +39,7 @@ D7-модуль для коробочного Битрикс24.
 
 ## Если модуль не виден в списке
 
-1. Проверьте путь: `/{корень сайта}/local/modules/ooofix.xmlupd/install/index.php`
+1. Проверьте путь: `/{корень сайта}/local/modules/oofix.xmlupd/install/index.php`
 2. Проверьте права на папку — веб-сервер должен читать файлы.
 3. Убедитесь, что установлен модуль **CRM**.
 4. Очистите кеш: **Настройки → Производительность → Очистить кеш**.
@@ -61,8 +61,8 @@ Activity возвращает: `Success`, `FileId`, `FileName`, `Version`, `Mess
 ### PHP-код (запасной способ)
 
 ```php
-\Bitrix\Main\Loader::includeModule('ooofix.xmlupd');
-return \Ooofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
+\Bitrix\Main\Loader::includeModule('oofix.xmlupd');
+return \Oofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
 ```
 
 ## Карта полей
@@ -104,7 +104,7 @@ return \Ooofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
 | Действие | Где |
 |----------|-----|
 | Установить модуль | `/bitrix/admin/partner_modules.php?lang=ru` → **Генерация XML (УПД)** → Установить |
-| Открыть настройки | `/bitrix/admin/settings.php?mid=ooofix.xmlupd&lang=ru` |
+| Открыть настройки | `/bitrix/admin/settings.php?mid=oofix.xmlupd&lang=ru` |
 | Очистить кеш | **Настройки → Производительность → Очистить кеш** (если кнопка не появилась) |
 
 После установки в сделках автоматически создаются поля:
@@ -231,9 +231,9 @@ return \Ooofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
 1. **Обновите модуль** до 1.1.1: `/bitrix/admin/partner_modules.php` → **Генерация XML (УПД)** → **Обновить** (или переустановить).
 2. Очистите кеш: **Настройки → Производительность → Очистить кеш**.
 3. Кнопка появляется **только в тулбаре** справа вверху карточки.
-4. В консоли браузера (F12) проверьте: `window.OOOFIX_XMLUPD_CONFIG` — должен содержать `entityId` и `ajaxUrl`.
-5. Запрос идёт на `/local/modules/ooofix.xmlupd/ajax/generate.php` (основной способ).
-6. Запасной action (если нужен): `ooofix.xmlupd:upd.generate`.
+4. В консоли браузера (F12) проверьте: `window.OOFIX_XMLUPD_CONFIG` — должен содержать `entityId` и `ajaxUrl`.
+5. Запрос идёт на `/local/modules/oofix.xmlupd/ajax/generate.php` (основной способ).
+6. Запасной action (если нужен): `oofix.xmlupd:upd.generate`.
 
 #### 4.4. Что проверить после успеха
 
@@ -300,15 +300,15 @@ return \Ooofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
 **Где:** CRM → **Сделки** → **Роботы** / **Бизнес-процессы** → добавить действие **PHP-код**.
 
 ```php
-\Bitrix\Main\Loader::includeModule('ooofix.xmlupd');
-return \Ooofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
+\Bitrix\Main\Loader::includeModule('oofix.xmlupd');
+return \Oofix\Xmlupd\Bp\Runner::fromDeal({=Document:ID});
 ```
 
 Для счёта:
 
 ```php
-\Bitrix\Main\Loader::includeModule('ooofix.xmlupd');
-return \Ooofix\Xmlupd\Bp\Runner::fromSmartInvoice({=Document:ID});
+\Bitrix\Main\Loader::includeModule('oofix.xmlupd');
+return \Oofix\Xmlupd\Bp\Runner::fromSmartInvoice({=Document:ID});
 ```
 
 Запустите БП на тестовой сделке. В журнале БП должен вернуться массив с `success: true`, `fileId`, `version`, `encoding`.
@@ -352,15 +352,15 @@ ORDER BY VERSION;
 
 ### Шаг 9. Прямой вызов AJAX (для отладки)
 
-В консоли браузера на странице сделки (подставьте `entityId` и `sessid` из `window.OOOFIX_XMLUPD_CONFIG`):
+В консоли браузера на странице сделки (подставьте `entityId` и `sessid` из `window.OOFIX_XMLUPD_CONFIG`):
 
 ```javascript
 BX.ajax({
-    url: '/local/modules/ooofix.xmlupd/ajax/generate.php',
+    url: '/local/modules/oofix.xmlupd/ajax/generate.php',
     method: 'POST',
     dataType: 'json',
     data: {
-        sessid: window.OOOFIX_XMLUPD_CONFIG.sessid,
+        sessid: window.OOFIX_XMLUPD_CONFIG.sessid,
         entityType: 'deal',
         entityId: 6608
     },

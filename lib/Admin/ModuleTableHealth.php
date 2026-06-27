@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Admin;
+namespace Oofix\Xmlupd\Admin;
 
 use Bitrix\Main\Application;
 

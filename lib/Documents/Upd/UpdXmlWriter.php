@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Documents\Upd;
+namespace Oofix\Xmlupd\Documents\Upd;
 
-use Ooofix\Xmlupd\ModuleInfo;
-use Ooofix\Xmlupd\Address\AddressComponentParser;
-use Ooofix\Xmlupd\Xml\WriterBuffer;
+use Oofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Address\AddressComponentParser;
+use Oofix\Xmlupd\Xml\WriterBuffer;
 
 /**
  * Генерация XML УПД по образцу Diadoc (формат ФНС 5.03).
@@ -23,7 +23,7 @@ class UpdXmlWriter
 
         $w->startElement('Файл');
         $w->writeAttribute('ИдФайл', $this->buildFileId($m));
-        $w->writeAttribute('ВерсФорм', \Ooofix\Xmlupd\Config::xmlFormatVersion());
+        $w->writeAttribute('ВерсФорм', \Oofix\Xmlupd\Config::xmlFormatVersion());
         $w->writeAttribute('ВерсПрог', ModuleInfo::programName());
 
         $w->startElement('Документ');
@@ -179,7 +179,7 @@ class UpdXmlWriter
             return;
         }
 
-        $regionCode = \Ooofix\Xmlupd\Address\RegionCodeResolver::resolve(
+        $regionCode = \Oofix\Xmlupd\Address\RegionCodeResolver::resolve(
             (string)($m[$prefix . 'region_code'] ?? ''),
             (string)($m[$prefix . 'region'] ?? ''),
             (string)($m[$prefix . 'city'] ?? ''),

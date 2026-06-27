@@ -1,9 +1,9 @@
 <?php
 
-namespace Ooofix\Xmlupd\Admin;
+namespace Oofix\Xmlupd\Admin;
 
-use Ooofix\Xmlupd\Logger;
-use Ooofix\Xmlupd\Portal\PortalRoutes;
+use Oofix\Xmlupd\Logger;
+use Oofix\Xmlupd\Portal\PortalRoutes;
 
 /** Публичная страница «Логи». */
 final class LogPageRenderer

@@ -1,14 +1,14 @@
 <?php
 
-namespace Ooofix\Xmlupd\Event;
+namespace Oofix\Xmlupd\Event;
 
 use Bitrix\Main\Loader;
 use Bitrix\Main\Localization\Loc;
 use Bitrix\Main\Page\Asset;
-use Ooofix\Xmlupd\Admin\ModuleAccess;
-use Ooofix\Xmlupd\Config;
-use Ooofix\Xmlupd\ModuleInfo;
-use Ooofix\Xmlupd\Portal\PortalRoutes;
+use Oofix\Xmlupd\Admin\ModuleAccess;
+use Oofix\Xmlupd\Config;
+use Oofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Portal\PortalRoutes;
 
 /** Кнопки CRM: генерация УПД, настройки, пункт меню (JS-резерв). */
 class Ui
@@ -32,7 +32,7 @@ class Ui
             return;
         }
 
-        if (!Loader::includeModule('ooofix.xmlupd') || !Loader::includeModule('crm')) {
+        if (!Loader::includeModule('oofix.xmlupd') || !Loader::includeModule('crm')) {
             return;
         }
 
@@ -66,7 +66,7 @@ class Ui
             return;
         }
 
-        if (!Loader::includeModule('ooofix.xmlupd') || !Loader::includeModule('crm')) {
+        if (!Loader::includeModule('oofix.xmlupd') || !Loader::includeModule('crm')) {
             return;
         }
 
@@ -97,12 +97,12 @@ class Ui
             'canGenerate'  => $canWrite && $entity['id'] > 0,
             'canSettings'  => $canRead,
             'settingsUrl'  => PortalRoutes::settings() . (str_contains(PortalRoutes::settings(), '?') ? '&' : '?') . 'IFRAME=Y&IFRAME_TYPE=SIDE_SLIDER',
-            'settingsLabel'=> Loc::getMessage('OOOFIX_XMLUPD_UI_SETTINGS_BTN') ?: 'Настройки УПД',
-            'generateLabel'=> Loc::getMessage('OOOFIX_XMLUPD_UI_GENERATE_BTN') ?: 'Сформировать УПД',
+            'settingsLabel'=> Loc::getMessage('OOFIX_XMLUPD_UI_SETTINGS_BTN') ?: 'Настройки УПД',
+            'generateLabel'=> Loc::getMessage('OOFIX_XMLUPD_UI_GENERATE_BTN') ?: 'Сформировать УПД',
         ];
 
         $asset->addString(
-            '<script>window.OOOFIX_XMLUPD_CONFIG = ' . \CUtil::PhpToJSObject($config) . ';</script>',
+            '<script>window.OOFIX_XMLUPD_CONFIG = ' . \CUtil::PhpToJSObject($config) . ';</script>',
             true,
             \Bitrix\Main\Page\AssetLocation::AFTER_JS
         );
@@ -113,11 +113,11 @@ class Ui
         $siteDir = self::siteDir();
         $version = ModuleInfo::version();
 
-        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/ooofix/xmlupd/crm-menu.js')) {
-            return $siteDir . 'bitrix/js/ooofix/xmlupd/crm-menu.js?v=' . rawurlencode($version);
+        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/oofix/xmlupd/crm-menu.js')) {
+            return $siteDir . 'bitrix/js/oofix/xmlupd/crm-menu.js?v=' . rawurlencode($version);
         }
 
-        return $siteDir . 'local/modules/ooofix.xmlupd/install/js/crm-menu.js?v=' . rawurlencode($version);
+        return $siteDir . 'local/modules/oofix.xmlupd/install/js/crm-menu.js?v=' . rawurlencode($version);
     }
 
     private static function resolveJsPath(): string
@@ -125,25 +125,25 @@ class Ui
         $siteDir = self::siteDir();
         $version = ModuleInfo::version();
 
-        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/ooofix/xmlupd/generate.js')) {
-            return $siteDir . 'bitrix/js/ooofix/xmlupd/generate.js?v=' . rawurlencode($version);
+        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/oofix/xmlupd/generate.js')) {
+            return $siteDir . 'bitrix/js/oofix/xmlupd/generate.js?v=' . rawurlencode($version);
         }
 
-        return $siteDir . 'local/modules/ooofix.xmlupd/install/js/generate.js?v=' . rawurlencode($version);
+        return $siteDir . 'local/modules/oofix.xmlupd/install/js/generate.js?v=' . rawurlencode($version);
     }
 
     private static function resolveAjaxUrl(): string
     {
         $siteDir = self::siteDir();
-        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/local/modules/ooofix.xmlupd/ajax/generate.php')) {
-            return $siteDir . 'local/modules/ooofix.xmlupd/ajax/generate.php';
+        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/local/modules/oofix.xmlupd/ajax/generate.php')) {
+            return $siteDir . 'local/modules/oofix.xmlupd/ajax/generate.php';
         }
 
-        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/bitrix/tools/ooofix_xmlupd_generate.php')) {
-            return $siteDir . 'bitrix/tools/ooofix_xmlupd_generate.php';
+        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/bitrix/tools/oofix_xmlupd_generate.php')) {
+            return $siteDir . 'bitrix/tools/oofix_xmlupd_generate.php';
         }
 
-        return $siteDir . 'local/modules/ooofix.xmlupd/ajax/generate.php';
+        return $siteDir . 'local/modules/oofix.xmlupd/ajax/generate.php';
     }
 
     private static function siteDir(): string

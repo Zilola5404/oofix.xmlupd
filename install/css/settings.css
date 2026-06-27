@@ -1,71 +1,104 @@
 :root {
-    --ox-upd-bg: #f4f6f8;
+    --ui-color-primary: #2fc6f6;
+    --ui-color-primary-hover: #1aabdc;
+    --field-hint-color: #888;
+    --field-label-color: #828b95;
+    --field-border: #d5d5d5;
+    --field-border-hover: #b5b5b5;
+    --field-text: #333;
     --ox-upd-card-bg: #fff;
-    --ox-upd-border: #e3e8ee;
-    --ox-upd-border-soft: #eef1f5;
-    --ox-upd-text: #1f2933;
-    --ox-upd-muted: #6b7785;
-    --ox-upd-accent: #2fc6f6;
-    --ox-upd-accent-soft: #e8f7fd;
-    --ox-upd-radius: 10px;
-    --ox-upd-radius-sm: 6px;
-    --ox-upd-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px rgba(15, 23, 42, 0.04);
+    --ox-upd-border: #e5e5e5;
+    --ox-upd-radius: 4px;
+    --ox-upd-transition: 0.15s ease;
 }
 
 .ox-upd-settings {
     max-width: 1180px;
     margin: 0 auto;
-    padding: 12px 16px 88px;
+    padding: 8px 12px 24px;
     box-sizing: border-box;
-    color: var(--ox-upd-text);
+    color: var(--field-text);
 }
 
 .ox-upd-settings--admin {
-    max-width: 100%;
-    padding: 8px 0 72px;
+    max-width: none;
+    width: 100%;
+    padding: 0;
+    margin: 0;
+    box-sizing: border-box;
 }
 
 .ox-upd-settings--sidepanel {
     max-width: 100%;
-    padding: 8px 12px 72px;
+    padding: 6px 10px 16px;
 }
 
 .ox-upd-settings--portal {
-    padding-top: 4px;
+    padding-top: 0;
 }
 
 .ox-upd-settings__flash {
     margin-bottom: 12px;
 }
 
-.ox-upd-settings__grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
-    margin-bottom: 12px;
+/* Форма: контент + footer в одном контейнере */
+.ox-upd-settings__form.settings-form {
+    background: var(--ox-upd-card-bg);
+    border: 1px solid var(--ox-upd-border);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
 }
 
-.ox-upd-settings--sidepanel .ox-upd-settings__grid,
-.ox-upd-settings--portal .ox-upd-settings__grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+.ox-upd-settings__form-body {
+    padding: 20px 20px 4px;
+}
+
+.ox-upd-settings__grid {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 12px;
+    align-items: start;
+}
+
+.ox-upd-settings--sidepanel .ox-upd-settings__grid {
+    grid-template-columns: 1fr;
 }
 
 .ox-upd-settings--admin .ox-upd-settings__grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1fr) !important;
+    gap: 10px;
+    align-items: start;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 @media (max-width: 1100px) {
-    .ox-upd-settings__grid,
-    .ox-upd-settings--admin .ox-upd-settings__grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .ox-upd-settings:not(.ox-upd-settings--admin) .ox-upd-settings__grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .ox-upd-settings:not(.ox-upd-settings--admin) .ox-upd-settings__card--primary {
+        grid-column: 1 / -1;
     }
 }
 
 @media (max-width: 720px) {
-    .ox-upd-settings__grid,
-    .ox-upd-settings--admin .ox-upd-settings__grid,
-    .ox-upd-settings--portal .ox-upd-settings__grid {
+    .ox-upd-settings {
+        padding: 6px 8px 16px;
+    }
+
+    .ox-upd-settings__form-body {
+        padding: 16px 16px 4px;
+    }
+
+    .ox-upd-settings:not(.ox-upd-settings--admin) .ox-upd-settings__grid {
         grid-template-columns: 1fr;
+    }
+
+    .ox-upd-settings:not(.ox-upd-settings--admin) .ox-upd-settings__card--primary {
+        grid-column: auto;
     }
 }
 
@@ -73,26 +106,45 @@
     background: var(--ox-upd-card-bg);
     border: 1px solid var(--ox-upd-border);
     border-radius: var(--ox-upd-radius);
-    padding: 14px 16px 12px;
-    box-shadow: var(--ox-upd-shadow);
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.ox-upd-settings__card--primary {
+    background: #fafcfd;
+    border-color: #c5e8f5;
+    box-shadow: 0 2px 8px rgba(47, 198, 246, 0.08);
 }
 
 .ox-upd-settings__card-title {
-    margin: 0 0 12px;
-    padding-bottom: 8px;
-    border-bottom: 1px solid var(--ox-upd-border-soft);
-    font-size: 13px;
+    margin: 0 0 16px;
+    padding: 0 0 0 10px;
+    border: 0;
+    border-left: 3px solid var(--ui-color-primary);
+    border-radius: 0;
+    font-size: 14px;
     font-weight: 600;
-    letter-spacing: 0.02em;
-    text-transform: uppercase;
-    color: var(--ox-upd-muted);
+    color: var(--field-text);
+    line-height: 1.3;
 }
 
-.ox-upd-settings__field {
-    margin-bottom: 10px;
+.ox-upd-settings__card-fields {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0;
+    align-items: start;
 }
 
-.ox-upd-settings__field:last-child {
+.ox-upd-settings__field--wide {
+    grid-column: 1 / -1;
+}
+
+.ox-upd-settings__form-group {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+
+.ox-upd-settings__form-group:last-child {
     margin-bottom: 0;
 }
 
@@ -100,21 +152,53 @@
     display: block;
     margin-bottom: 4px;
     font-size: 12px;
-    font-weight: 500;
-    color: var(--ox-upd-text);
-    line-height: 1.35;
+    font-weight: 400;
+    color: var(--field-label-color);
+    line-height: 1.4;
 }
 
-.ox-upd-settings__field .ui-ctl-element,
+/* Поля ввода — B24 */
+.ox-upd-settings .ui-ctl-element,
 .ox-upd-settings__field input[type="text"],
 .ox-upd-settings__field input[type="number"],
 .ox-upd-settings__field input[type="password"],
 .ox-upd-settings__field select {
     width: 100%;
     max-width: 100%;
+    height: 34px;
     min-height: 34px;
     box-sizing: border-box;
-    border-radius: var(--ox-upd-radius-sm);
+    padding: 0 12px;
+    font-size: 14px;
+    color: var(--field-text);
+    background: #fff;
+    border: 1px solid var(--field-border);
+    border-radius: var(--ox-upd-radius);
+    transition: border-color var(--ox-upd-transition), box-shadow var(--ox-upd-transition);
+}
+
+.ox-upd-settings .ui-ctl-element:hover,
+.ox-upd-settings__field input[type="text"]:hover,
+.ox-upd-settings__field input[type="number"]:hover,
+.ox-upd-settings__field input[type="password"]:hover,
+.ox-upd-settings__field select:hover {
+    border-color: var(--field-border-hover);
+}
+
+.ox-upd-settings .ui-ctl-element:focus,
+.ox-upd-settings__field input[type="text"]:focus,
+.ox-upd-settings__field input[type="number"]:focus,
+.ox-upd-settings__field input[type="password"]:focus,
+.ox-upd-settings__field select:focus {
+    outline: none;
+    border-color: var(--ui-color-primary);
+    box-shadow: 0 0 0 3px rgba(47, 198, 246, 0.2);
+}
+
+.ox-upd-settings .ui-ctl {
+    border: 0;
+    background: transparent;
+    padding: 0;
 }
 
 .ox-upd-settings__select.ui-ctl-dropdown {
@@ -140,17 +224,75 @@
     -webkit-appearance: none;
     -moz-appearance: none;
     padding-right: 30px;
-    background-color: #fff;
     cursor: pointer;
 }
 
+/* Кастомный чекбокс B24 */
 .ox-upd-settings__checkbox {
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 13px;
-    color: var(--ox-upd-text);
     cursor: pointer;
+    user-select: none;
+}
+
+.ox-upd-settings__checkbox-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    border: 0;
+}
+
+.ox-upd-settings__checkbox-box {
+    flex-shrink: 0;
+    width: 18px;
+    height: 18px;
+    border: 1px solid #ccc;
+    border-radius: 3px;
+    background: #fff;
+    transition: background var(--ox-upd-transition), border-color var(--ox-upd-transition);
+    position: relative;
+}
+
+.ox-upd-settings__checkbox-box::after {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 2px;
+    width: 5px;
+    height: 9px;
+    border: solid #fff;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg) scale(0);
+    transition: transform var(--ox-upd-transition);
+}
+
+.ox-upd-settings__checkbox-input:checked + .ox-upd-settings__checkbox-box {
+    background: var(--ui-color-primary);
+    border-color: var(--ui-color-primary);
+}
+
+.ox-upd-settings__checkbox-input:checked + .ox-upd-settings__checkbox-box::after {
+    transform: rotate(45deg) scale(1);
+}
+
+.ox-upd-settings__checkbox-input:focus-visible + .ox-upd-settings__checkbox-box {
+    box-shadow: 0 0 0 3px rgba(47, 198, 246, 0.2);
+}
+
+.ox-upd-settings__checkbox-input:disabled + .ox-upd-settings__checkbox-box {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.ox-upd-settings__checkbox-text {
+    font-size: 14px;
+    color: var(--field-text);
+    line-height: 1.4;
 }
 
 .ox-upd-settings__crm-row {
@@ -165,13 +307,18 @@
     min-height: 34px;
     display: flex;
     align-items: center;
-    padding: 6px 10px;
-    border: 1px solid var(--ox-upd-border);
-    border-radius: var(--ox-upd-radius-sm);
-    background: #fafbfc;
-    font-size: 13px;
-    color: var(--ox-upd-text);
-    line-height: 1.35;
+    padding: 0 12px;
+    border: 1px solid var(--field-border);
+    border-radius: var(--ox-upd-radius);
+    background: #fff;
+    font-size: 14px;
+    color: var(--field-text);
+    line-height: 1.4;
+    transition: border-color var(--ox-upd-transition);
+}
+
+.ox-upd-settings__crm-chip:hover {
+    border-color: var(--field-border-hover);
 }
 
 .ox-upd-settings__crm-chip-text {
@@ -183,27 +330,51 @@
 .ox-upd-settings__crm-actions {
     display: inline-flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 8px;
     align-items: center;
 }
 
-.ox-upd-settings__crm-row .ox-upd-settings__crm-select,
-.ox-upd-settings__crm-row .ox-upd-settings__crm-clear {
-    flex-shrink: 0;
-    cursor: pointer;
+.ox-upd-settings__btn-primary.ui-btn,
+.ox-upd-settings__crm-select.ui-btn {
+    background: var(--ui-color-primary) !important;
+    border-color: var(--ui-color-primary) !important;
+    color: #fff !important;
+    transition: background var(--ox-upd-transition), border-color var(--ox-upd-transition);
+}
+
+.ox-upd-settings__btn-primary.ui-btn:hover,
+.ox-upd-settings__crm-select.ui-btn:hover {
+    background: var(--ui-color-primary-hover) !important;
+    border-color: var(--ui-color-primary-hover) !important;
+    color: #fff !important;
+}
+
+.ox-upd-settings__btn-ghost.ui-btn,
+.ox-upd-settings__crm-clear.ui-btn {
+    background: transparent !important;
+    border-color: transparent !important;
+    box-shadow: none !important;
+    color: var(--field-label-color) !important;
+    transition: color var(--ox-upd-transition);
+}
+
+.ox-upd-settings__btn-ghost.ui-btn:hover,
+.ox-upd-settings__crm-clear.ui-btn:hover {
+    color: #e24b4a !important;
+    background: transparent !important;
 }
 
 .ox-upd-settings__hint {
     margin: 4px 0 0;
-    font-size: 11px;
-    color: var(--ox-upd-muted);
+    font-size: 12px;
+    color: var(--field-hint-color);
     line-height: 1.4;
 }
 
 .ox-upd-settings__field-error {
     display: none;
     margin: 4px 0 0;
-    font-size: 11px;
+    font-size: 12px;
     color: #e53935;
 }
 
@@ -212,26 +383,131 @@
     border-color: #e53935;
 }
 
-.ox-upd-settings__actions {
-    position: sticky;
-    bottom: 0;
-    z-index: 20;
+/* Footer формы */
+.ox-upd-settings__form-footer {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin: 0 -16px -88px;
-    padding: 12px 16px;
-    background: rgba(255, 255, 255, 0.92);
+    padding: 16px 20px;
     border-top: 1px solid var(--ox-upd-border);
-    backdrop-filter: blur(8px);
+    background: #fff;
+    position: sticky;
+    bottom: 0;
+    z-index: 10;
 }
 
-.ox-upd-settings--admin .ox-upd-settings__actions {
-    margin: 0 0 -72px;
-    padding-left: 0;
-    padding-right: 0;
+.ox-upd-settings__submit.ui-btn-primary {
+    background: var(--ui-color-primary) !important;
+    border-color: var(--ui-color-primary) !important;
+    color: #fff !important;
+    transition: background var(--ox-upd-transition), border-color var(--ox-upd-transition);
 }
 
+.ox-upd-settings__submit.ui-btn-primary:hover {
+    background: var(--ui-color-primary-hover) !important;
+    border-color: var(--ui-color-primary-hover) !important;
+    color: #fff !important;
+}
+
+/* Админка: /bitrix/admin/settings.php?mid=oofix.xmlupd */
+.ox-upd-settings-adm-shell.adm-detail-content {
+    padding: 0;
+    margin: 0;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__form.settings-form {
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__form-body {
+    padding: 0 0 8px;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__card {
+    min-width: 0;
+    padding: 12px 14px 10px;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    background: transparent !important;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__card--primary {
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__card-title {
+    margin-bottom: 10px;
+    padding-left: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #535c69;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__form-group {
+    margin-bottom: 12px;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__card-fields {
+    gap: 0;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__label {
+    font-size: 12px;
+    color: #535c69;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__hint {
+    font-size: 11px;
+    color: #80868e;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__form-footer {
+    padding: 12px 0 0;
+    margin: 0;
+    border-top: 1px solid #dce2e8;
+    background: transparent;
+    position: static;
+}
+
+.ox-upd-settings--admin .ox-upd-settings__flash.ui-alert {
+    margin-bottom: 10px;
+    border-radius: var(--ox-upd-radius);
+}
+
+.ox-upd-settings--admin .ox-upd-settings__crm-chip {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 13px;
+    border-color: #c6cdd3;
+    background: #fff;
+}
+
+.ox-upd-settings--admin .ui-ctl-element,
+.ox-upd-settings--admin .ox-upd-settings__field input[type="text"],
+.ox-upd-settings--admin .ox-upd-settings__field input[type="number"],
+.ox-upd-settings--admin .ox-upd-settings__field input[type="password"],
+.ox-upd-settings--admin .ox-upd-settings__field select {
+    height: 32px;
+    min-height: 32px;
+    font-size: 13px;
+    border-color: #c6cdd3;
+}
+
+@media (max-width: 720px) {
+    .ox-upd-settings--admin .ox-upd-settings__grid {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+/* Picker */
 .ox-upd-settings__picker {
     display: none;
     position: fixed;
@@ -256,7 +532,7 @@
     max-height: calc(100vh - 48px);
     margin: 24px auto;
     background: #fff;
-    border-radius: var(--ox-upd-radius);
+    border-radius: 8px;
     box-shadow: 0 16px 48px rgba(15, 23, 42, 0.18);
     display: flex;
     flex-direction: column;
@@ -285,35 +561,36 @@
     border: 0;
     background: transparent;
     padding: 8px 10px;
-    border-radius: var(--ox-upd-radius-sm);
+    border-radius: var(--ox-upd-radius);
     cursor: pointer;
+    transition: background var(--ox-upd-transition);
 }
 
 .ox-upd-settings__picker-item:hover {
-    background: var(--ox-upd-accent-soft);
+    background: rgba(47, 198, 246, 0.1);
 }
 
 .ox-upd-settings__picker-item-title {
     display: block;
-    font-size: 13px;
-    color: var(--ox-upd-text);
+    font-size: 14px;
+    color: var(--field-text);
 }
 
 .ox-upd-settings__picker-item-meta {
     display: block;
     margin-top: 2px;
-    font-size: 11px;
-    color: var(--ox-upd-muted);
+    font-size: 12px;
+    color: var(--field-hint-color);
 }
 
 .ox-upd-settings__picker-empty {
     padding: 16px;
     text-align: center;
-    color: var(--ox-upd-muted);
+    color: var(--field-hint-color);
     font-size: 13px;
 }
 
-/* Диалог выбора пользователя — без поиска, заголовка и нижней кнопки */
+/* Диалог выбора пользователя */
 .ui-selector-dialog[data-context="OX_UPD_SETTINGS"] .ui-selector-search,
 .ui-selector-dialog[data-context="OX_UPD_SETTINGS"] .ui-selector-footer,
 .ui-selector-dialog[data-context="OX_UPD_SETTINGS"] .ui-selector-dialog__footer,
@@ -326,14 +603,7 @@
 }
 
 @media (max-width: 720px) {
-    .ox-upd-settings {
-        padding: 8px 10px 80px;
-    }
-
-    .ox-upd-settings__actions {
-        margin-left: -10px;
-        margin-right: -10px;
-        padding-left: 10px;
-        padding-right: 10px;
+    .ox-upd-settings__form-footer {
+        padding: 16px;
     }
 }

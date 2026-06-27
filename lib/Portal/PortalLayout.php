@@ -1,10 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd\Portal;
+namespace Oofix\Xmlupd\Portal;
 
+use Bitrix\Main\Loader;
 use Bitrix\Main\Page\Asset;
 use Bitrix\Main\UI\Extension;
-use Ooofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Event\CrmMenu;
+use Oofix\Xmlupd\ModuleInfo;
 
 /** Оболочка публичных страниц раздела в CRM. */
 final class PortalLayout
@@ -12,9 +14,10 @@ final class PortalLayout
     public static function render(string $activeSectionId, string $pageTitle, callable $bodyRenderer): void
     {
         self::loadAssets();
+        self::renderCrmControlPanel();
 
         global $APPLICATION;
-        $APPLICATION->SetPageProperty('BodyClass', 'no-all-paddings pagetitle-toolbar-field-view no-background');
+        $APPLICATION->SetTitle(ModuleInfo::MODULE_TITLE);
         ?>
         <div class="ui-page-slider-wrapper ox-xml-portal-wrapper" id="ox-xml-portal-wrapper">
             <div class="ui-page-slider-workarea">
@@ -28,6 +31,26 @@ final class PortalLayout
             </div>
         </div>
         <?php
+    }
+
+    private static function renderCrmControlPanel(): void
+    {
+        if (!Loader::includeModule('crm')) {
+            return;
+        }
+
+        global $APPLICATION;
+
+        $APPLICATION->IncludeComponent(
+            'bitrix:crm.control_panel',
+            '',
+            [
+                'ID'             => CrmMenu::MENU_ID,
+                'ACTIVE_ITEM_ID' => CrmMenu::ITEM_ID,
+            ],
+            false,
+            ['HIDE_ICONS' => 'Y']
+        );
     }
 
     private static function loadAssets(): void
@@ -48,7 +71,7 @@ final class PortalLayout
             // Не критично для отображения раздела
         }
 
-        foreach (['/bitrix/css/ooofix/xmlupd/portal.css', '/bitrix/css/ooofix/xmlupd/settings.css'] as $css) {
+        foreach (['/bitrix/css/oofix/xmlupd/portal.css', '/bitrix/css/oofix/xmlupd/settings.css'] as $css) {
             if (is_file($_SERVER['DOCUMENT_ROOT'] . $css)) {
                 $asset->addCss($css . '?v=' . rawurlencode($version));
             }

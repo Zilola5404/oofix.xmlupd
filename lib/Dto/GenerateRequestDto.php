@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Dto;
+namespace Oofix\Xmlupd\Dto;
 
 /** Запрос на генерацию УПД. XMLDOC-27 */
 final class GenerateRequestDto

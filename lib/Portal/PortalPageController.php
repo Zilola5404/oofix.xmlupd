@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Portal;
+namespace Oofix\Xmlupd\Portal;
 
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Admin\ModuleAccess;
-use Ooofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Admin\ModuleAccess;
+use Oofix\Xmlupd\ModuleInfo;
 
 /** Базовый контроллер публичных страниц раздела. */
 final class PortalPageController
@@ -45,9 +45,9 @@ final class PortalPageController
 
             $APPLICATION->SetPageProperty(
                 'BodyClass',
-                'no-all-paddings pagetitle-toolbar-field-view no-background'
+                'no-all-paddings pagetitle-toolbar-field-view ox-xml-portal-page'
             );
-            $APPLICATION->SetTitle(' ');
+            $APPLICATION->SetTitle(ModuleInfo::MODULE_TITLE);
 
             require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php';
 

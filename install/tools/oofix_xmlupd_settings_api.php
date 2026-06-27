@@ -8,7 +8,7 @@ define('PUBLIC_AJAX_MODE', true);
 
 require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$moduleId = 'ooofix.xmlupd';
+$moduleId = 'oofix.xmlupd';
 $moduleInclude = getLocalPath('modules/' . $moduleId . '/include.php');
 if (is_string($moduleInclude) && is_file($_SERVER['DOCUMENT_ROOT'] . $moduleInclude)) {
     require_once $_SERVER['DOCUMENT_ROOT'] . $moduleInclude;
@@ -16,8 +16,8 @@ if (is_string($moduleInclude) && is_file($_SERVER['DOCUMENT_ROOT'] . $moduleIncl
 
 use Bitrix\Main\Loader;
 use Bitrix\Main\Web\Json;
-use Ooofix\Xmlupd\Admin\ModuleAccess;
-use Ooofix\Xmlupd\Admin\SettingsCrmData;
+use Oofix\Xmlupd\Admin\ModuleAccess;
+use Oofix\Xmlupd\Admin\SettingsCrmData;
 
 /**
  * @param array<string, mixed> $payload
@@ -39,7 +39,7 @@ if (!check_bitrix_sessid()) {
     ox_settings_api_json(['success' => false, 'message' => 'Сессия истекла. Обновите страницу.']);
 }
 
-if (!Loader::includeModule('ooofix.xmlupd') || !ModuleAccess::ensureModuleLoaded() || !ModuleAccess::canRead()) {
+if (!Loader::includeModule('oofix.xmlupd') || !ModuleAccess::ensureModuleLoaded() || !ModuleAccess::canRead()) {
     ox_settings_api_json(['success' => false, 'message' => 'Доступ запрещён']);
 }
 

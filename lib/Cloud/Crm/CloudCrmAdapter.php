@@ -1,12 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd\Cloud\Crm;
+namespace Oofix\Xmlupd\Cloud\Crm;
 
 use Bitrix\Main\Config\Option;
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Contract\CrmAdapterInterface;
-use Ooofix\Xmlupd\DocumentTypeRegistry;
-use Ooofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Contract\CrmAdapterInterface;
+use Oofix\Xmlupd\DocumentTypeRegistry;
+use Oofix\Xmlupd\ModuleInfo;
 
 /**
  * Адаптер CRM для облачного Б24.

@@ -1,14 +1,14 @@
 <?php
 
-namespace Ooofix\Xmlupd\Portal;
+namespace Oofix\Xmlupd\Portal;
 
 /** URL раздела «XML Документы» на портале (CRM-раздел Bitrix24). */
 final class PortalRoutes
 {
-    public const SECTION_ID = 'OOOFIX_XMLUPD';
+    public const SECTION_ID = 'OOFIX_XMLUPD';
 
     /** Основной путь в CRM-разделе портала. */
-    public const BASE_PATH = '/crm/ooofix_xmlupd/';
+    public const BASE_PATH = '/crm/oofix_xmlupd/';
 
     /** Старый CRM-путь (редирект при обновлении). */
     public const LEGACY_CRM_BASE_PATH = '/crm/xml_documents/';
@@ -19,7 +19,7 @@ final class PortalRoutes
     /** Старый корневой путь (редирект при обновлении). */
     public const LEGACY_BASE_PATH = '/xml_documents/';
 
-    public const MODULE_PUBLIC_REL = 'modules/ooofix.xmlupd/install/public/xml_documents';
+    public const MODULE_PUBLIC_REL = 'modules/oofix.xmlupd/install/public/xml_documents';
 
     public static function siteDir(): string
     {

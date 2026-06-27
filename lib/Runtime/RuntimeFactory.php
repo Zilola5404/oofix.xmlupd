@@ -1,13 +1,13 @@
 <?php
 
-namespace Ooofix\Xmlupd\Runtime;
+namespace Oofix\Xmlupd\Runtime;
 
-use Ooofix\Xmlupd\Cloud\CloudGenerateRuntime;
-use Ooofix\Xmlupd\Contract\GenerateRuntimeInterface;
-use Ooofix\Xmlupd\Environment\PortalEnvironment;
-use Ooofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Cloud\CloudGenerateRuntime;
+use Oofix\Xmlupd\Contract\GenerateRuntimeInterface;
+use Oofix\Xmlupd\Environment\PortalEnvironment;
+use Oofix\Xmlupd\ModuleInfo;
 
-/** Выбор runtime по типу портала внутри одного модуля ooofix.xmlupd. */
+/** Выбор runtime по типу портала внутри одного модуля oofix.xmlupd. */
 final class RuntimeFactory
 {
     public static function create(): GenerateRuntimeInterface

@@ -1,9 +1,9 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use Bitrix\Main\Application;
-use Ooofix\Xmlupd\Internal\Db;
+use Oofix\Xmlupd\Internal\Db;
 
 /** Журнал операций в b_xmldoc_log */
 class Logger

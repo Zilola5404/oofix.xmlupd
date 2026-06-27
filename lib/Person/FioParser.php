@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Person;
+namespace Oofix\Xmlupd\Person;
 
 /** Разбор ФИО для XML (Фамилия / Имя / Отчество) */
 final class FioParser

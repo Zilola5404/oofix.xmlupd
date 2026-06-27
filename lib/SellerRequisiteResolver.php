@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use Bitrix\Crm\CompanyTable;
 use Bitrix\Crm\RequisiteTable;

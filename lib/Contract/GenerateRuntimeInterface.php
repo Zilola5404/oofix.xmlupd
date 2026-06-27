@@ -1,9 +1,9 @@
 <?php
 
-namespace Ooofix\Xmlupd\Contract;
+namespace Oofix\Xmlupd\Contract;
 
-use Ooofix\Xmlupd\Dto\GenerateRequestDto;
-use Ooofix\Xmlupd\GenerateResult;
+use Oofix\Xmlupd\Dto\GenerateRequestDto;
+use Oofix\Xmlupd\GenerateResult;
 
 /** Контракт runtime генерации УПД (коробка / облако). */
 interface GenerateRuntimeInterface

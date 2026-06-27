@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use Bitrix\Crm\BankDetailTable;
 use Bitrix\Crm\ProductRowTable;
@@ -9,8 +9,8 @@ use Bitrix\Crm\Service\Container;
 use Bitrix\Main\Loader;
 use Bitrix\Main\Type\Date;
 use Bitrix\Main\UserTable;
-use Ooofix\Xmlupd\Address\RequisiteAddressResolver;
-use Ooofix\Xmlupd\Crm\ProductPriceNormalizer;
+use Oofix\Xmlupd\Address\RequisiteAddressResolver;
+use Oofix\Xmlupd\Crm\ProductPriceNormalizer;
 
 /**
  * Сбор всех данных для генерации УПД из CRM.
@@ -339,7 +339,7 @@ class DataCollector
                 $userId = (int)$USER->GetID();
             }
         } elseif ($mode === 'by_position') {
-            $users = \Ooofix\Xmlupd\Admin\SettingsCrmData::usersByPosition(Config::signatoryPosition());
+            $users = \Oofix\Xmlupd\Admin\SettingsCrmData::usersByPosition(Config::signatoryPosition());
             if ($users !== []) {
                 $userId = (int)$users[0]['id'];
             }

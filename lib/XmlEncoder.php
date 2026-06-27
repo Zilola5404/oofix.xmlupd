@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 /**
  * Конвертация XML: UTF-8 (генерация) → windows-1251 (файл / Диадок).

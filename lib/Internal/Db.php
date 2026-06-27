@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Internal;
+namespace Oofix\Xmlupd\Internal;
 
 use Bitrix\Main\Application;
 use Bitrix\Main\DB\SqlQueryException;

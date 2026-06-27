@@ -7,27 +7,27 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
 use Bitrix\Bizproc\Activity\PropertiesDialog;
 use Bitrix\Bizproc\FieldType;
 use Bitrix\Main\Localization\Loc;
-use Ooofix\Xmlupd\Bp\EntityResolver;
-use Ooofix\Xmlupd\CrmPermissions;
-use Ooofix\Xmlupd\Dto\EntityContextDto;
-use Ooofix\Xmlupd\Dto\GenerateRequestDto;
-use Ooofix\Xmlupd\GenerateService;
+use Oofix\Xmlupd\Bp\EntityResolver;
+use Oofix\Xmlupd\CrmPermissions;
+use Oofix\Xmlupd\Dto\EntityContextDto;
+use Oofix\Xmlupd\Dto\GenerateRequestDto;
+use Oofix\Xmlupd\GenerateService;
 
 IncludeModuleLangFile(__FILE__);
 
 /** Базовый класс activity: BaseActivity (Б24 20+) или CBPActivity (legacy). XMLDOC-20, XMLDOC-21 */
 if (class_exists(\Bitrix\Bizproc\Activity\BaseActivity::class)) {
-    abstract class OoofixXmlupdGenerateBase extends \Bitrix\Bizproc\Activity\BaseActivity
+    abstract class OofixXmlupdGenerateBase extends \Bitrix\Bizproc\Activity\BaseActivity
     {
-        protected static $requiredModules = ['ooofix.xmlupd', 'crm'];
+        protected static $requiredModules = ['oofix.xmlupd', 'crm'];
     }
 } else {
-    abstract class OoofixXmlupdGenerateBase extends CBPActivity
+    abstract class OofixXmlupdGenerateBase extends CBPActivity
     {
     }
 }
 
-class CBPOoofixXmlupdGenerate extends OoofixXmlupdGenerateBase
+class CBPOofixXmlupdGenerate extends OofixXmlupdGenerateBase
 {
     protected static function getFileName(): string
     {
@@ -140,8 +140,8 @@ class CBPOoofixXmlupdGenerate extends OoofixXmlupdGenerateBase
 
     private function executeGeneration(): int
     {
-        if (!\Bitrix\Main\Loader::includeModule('ooofix.xmlupd') || !\Bitrix\Main\Loader::includeModule('crm')) {
-            return $this->fail('Модуль ooofix.xmlupd или CRM не установлен', [], true);
+        if (!\Bitrix\Main\Loader::includeModule('oofix.xmlupd') || !\Bitrix\Main\Loader::includeModule('crm')) {
+            return $this->fail('Модуль oofix.xmlupd или CRM не установлен', [], true);
         }
 
         try {
@@ -171,7 +171,7 @@ class CBPOoofixXmlupdGenerate extends OoofixXmlupdGenerateBase
             $this->Errors = '';
 
             $this->WriteToTrackingService(
-                Loc::getMessage('OOOFIX_XMLUPD_BP_TRACK_OK', [
+                Loc::getMessage('OOFIX_XMLUPD_BP_TRACK_OK', [
                     '#FILE#' => $this->FileName,
                 ]),
                 0,
@@ -198,7 +198,7 @@ class CBPOoofixXmlupdGenerate extends OoofixXmlupdGenerateBase
         $this->Errors = $errors !== [] ? implode("\n", $errors) : $message;
 
         $this->WriteToTrackingService(
-            Loc::getMessage('OOOFIX_XMLUPD_BP_TRACK_ERROR', ['#MSG#' => $message]),
+            Loc::getMessage('OOFIX_XMLUPD_BP_TRACK_ERROR', ['#MSG#' => $message]),
             0,
             CBPTrackingType::Error
         );

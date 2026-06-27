@@ -1,14 +1,14 @@
 <?php
 
-namespace Ooofix\Xmlupd\Automation\Trigger;
+namespace Oofix\Xmlupd\Automation\Trigger;
 
 use Bitrix\Main\Localization\Loc;
-use Ooofix\Xmlupd\DocumentTypeRegistry;
+use Oofix\Xmlupd\DocumentTypeRegistry;
 
 Loc::loadMessages(__FILE__);
 
 /**
- * Базовый триггер CRM автоматизации модуля ooofix.xmlupd.
+ * Базовый триггер CRM автоматизации модуля oofix.xmlupd.
  * Группа «Другие роботы» — XMLDOC-22.
  */
 abstract class BaseXmlupdTrigger extends \Bitrix\Bizproc\Automation\Trigger\BaseTrigger

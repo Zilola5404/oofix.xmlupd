@@ -1,15 +1,15 @@
 <?php
 
-namespace Ooofix\Xmlupd\Controller;
+namespace Oofix\Xmlupd\Controller;
 
 use Bitrix\Main\Engine\Controller;
 use Bitrix\Main\Engine\ActionFilter;
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Admin\ModuleAccess;
-use Ooofix\Xmlupd\Admin\SettingsCrmLabels;
-use Ooofix\Xmlupd\Admin\SettingsService;
+use Oofix\Xmlupd\Admin\ModuleAccess;
+use Oofix\Xmlupd\Admin\SettingsCrmLabels;
+use Oofix\Xmlupd\Admin\SettingsService;
 
-/** AJAX API настроек: ooofix.xmlupd:settings.* */
+/** AJAX API настроек: oofix.xmlupd:settings.* */
 class Settings extends Controller
 {
     public function configureActions(): array
@@ -84,7 +84,7 @@ class Settings extends Controller
 
     private function ensureAccess(bool $write): bool
     {
-        if (!Loader::includeModule('ooofix.xmlupd')) {
+        if (!Loader::includeModule('oofix.xmlupd')) {
             return false;
         }
 

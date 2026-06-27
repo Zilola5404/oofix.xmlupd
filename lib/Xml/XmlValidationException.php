@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Xml;
+namespace Oofix\Xmlupd\Xml;
 
 /** Ошибка XSD-валидации с детализацией для UI и лога. */
 final class XmlValidationException extends \RuntimeException

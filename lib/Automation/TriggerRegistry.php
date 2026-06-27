@@ -1,12 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd\Automation;
+namespace Oofix\Xmlupd\Automation;
 
-use Ooofix\Xmlupd\Automation\Trigger\EdoAcceptedTrigger;
-use Ooofix\Xmlupd\Automation\Trigger\EdoDeliveredTrigger;
-use Ooofix\Xmlupd\Automation\Trigger\EdoRejectedTrigger;
-use Ooofix\Xmlupd\Automation\Trigger\EdoSentTrigger;
-use Ooofix\Xmlupd\Automation\Trigger\UpdGeneratedTrigger;
+use Oofix\Xmlupd\Automation\Trigger\EdoAcceptedTrigger;
+use Oofix\Xmlupd\Automation\Trigger\EdoDeliveredTrigger;
+use Oofix\Xmlupd\Automation\Trigger\EdoRejectedTrigger;
+use Oofix\Xmlupd\Automation\Trigger\EdoSentTrigger;
+use Oofix\Xmlupd\Automation\Trigger\UpdGeneratedTrigger;
 
 /**
  * Каталог триггеров CRM автоматизации модуля.
@@ -14,11 +14,11 @@ use Ooofix\Xmlupd\Automation\Trigger\UpdGeneratedTrigger;
  */
 final class TriggerRegistry
 {
-    public const CODE_UPD_GENERATED  = 'ooofix.xmlupd.upd.generated';
-    public const CODE_EDO_SENT       = 'ooofix.xmlupd.edo.sent';
-    public const CODE_EDO_DELIVERED  = 'ooofix.xmlupd.edo.delivered';
-    public const CODE_EDO_ACCEPTED   = 'ooofix.xmlupd.edo.accepted';
-    public const CODE_EDO_REJECTED   = 'ooofix.xmlupd.edo.rejected';
+    public const CODE_UPD_GENERATED  = 'oofix.xmlupd.upd.generated';
+    public const CODE_EDO_SENT       = 'oofix.xmlupd.edo.sent';
+    public const CODE_EDO_DELIVERED  = 'oofix.xmlupd.edo.delivered';
+    public const CODE_EDO_ACCEPTED   = 'oofix.xmlupd.edo.accepted';
+    public const CODE_EDO_REJECTED   = 'oofix.xmlupd.edo.rejected';
 
     /** @return list<class-string> */
     public static function triggerClasses(): array
@@ -47,7 +47,7 @@ final class TriggerRegistry
 
     public static function installAll(): void
     {
-        $adapter = \Ooofix\Xmlupd\Crm\CrmAdapterFactory::create();
+        $adapter = \Oofix\Xmlupd\Crm\CrmAdapterFactory::create();
 
         foreach (self::definitions() as $code => $name) {
             $adapter->registerAutomationTrigger($code, $name);

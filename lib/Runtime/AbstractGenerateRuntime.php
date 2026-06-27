@@ -1,20 +1,20 @@
 <?php
 
-namespace Ooofix\Xmlupd\Runtime;
+namespace Oofix\Xmlupd\Runtime;
 
-use Ooofix\Xmlupd\Contract\GenerateRuntimeInterface;
-use Ooofix\Xmlupd\CrmPermissions;
-use Ooofix\Xmlupd\DadataClient;
-use Ooofix\Xmlupd\DataCollector;
-use Ooofix\Xmlupd\DocumentStatus;
-use Ooofix\Xmlupd\Documents\Upd\UpdBuilder;
-use Ooofix\Xmlupd\Dto\GenerateRequestDto;
-use Ooofix\Xmlupd\FileSaver;
-use Ooofix\Xmlupd\GenerateResult;
-use Ooofix\Xmlupd\Logger;
-use Ooofix\Xmlupd\ValidationMessages;
-use Ooofix\Xmlupd\XmlValidator;
-use Ooofix\Xmlupd\Automation\TriggerService;
+use Oofix\Xmlupd\Contract\GenerateRuntimeInterface;
+use Oofix\Xmlupd\CrmPermissions;
+use Oofix\Xmlupd\DadataClient;
+use Oofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\DocumentStatus;
+use Oofix\Xmlupd\Documents\Upd\UpdBuilder;
+use Oofix\Xmlupd\Dto\GenerateRequestDto;
+use Oofix\Xmlupd\FileSaver;
+use Oofix\Xmlupd\GenerateResult;
+use Oofix\Xmlupd\Logger;
+use Oofix\Xmlupd\ValidationMessages;
+use Oofix\Xmlupd\XmlValidator;
+use Oofix\Xmlupd\Automation\TriggerService;
 
 /** Общий конвейер генерации УПД для коробки и облака. */
 abstract class AbstractGenerateRuntime implements GenerateRuntimeInterface

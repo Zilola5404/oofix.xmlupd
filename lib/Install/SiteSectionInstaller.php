@@ -1,8 +1,8 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
-use Ooofix\Xmlupd\Portal\PortalRoutes;
+use Oofix\Xmlupd\Portal\PortalRoutes;
 
 /**
  * Публичные страницы раздела в DOCUMENT_ROOT.
@@ -22,15 +22,14 @@ final class SiteSectionInstaller
     {
         self::removePath(PortalRoutes::LEGACY_BASE_PATH);
         self::removePath(PortalRoutes::LEGACY_CRM_BASE_PATH);
-        self::removePath(PortalRoutes::LEGACY_CRM_VENDOR_PATH);
 
         foreach (array_keys(self::SECTIONS) as $dir) {
             self::installSection(PortalRoutes::BASE_PATH, $dir);
+            self::installSection(PortalRoutes::LEGACY_CRM_VENDOR_PATH, $dir);
         }
 
         self::installLegacyRedirects(PortalRoutes::LEGACY_BASE_PATH);
         self::installLegacyRedirects(PortalRoutes::LEGACY_CRM_BASE_PATH);
-        self::installLegacyRedirects(PortalRoutes::LEGACY_CRM_VENDOR_PATH);
     }
 
     public static function uninstall(): void
@@ -106,7 +105,7 @@ if (!is_string(\$moduleBase) || \$moduleBase === '') {
 \$bootstrapPath = \$_SERVER['DOCUMENT_ROOT'] . \$moduleBase . '/bootstrap.php';
 if (!is_file(\$bootstrapPath)) {
     require \$_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php';
-    ShowError('Обновите модуль ooofix.xmlupd до последней версии.');
+    ShowError('Обновите модуль oofix.xmlupd до последней версии.');
     require \$_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';
     return;
 }
@@ -114,7 +113,7 @@ require \$bootstrapPath;
 \$target = \$_SERVER['DOCUMENT_ROOT'] . \$moduleBase . '/{$sectionPath}';
 if (!is_file(\$target)) {
     require \$_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php';
-    ShowError('Обновите модуль ooofix.xmlupd до последней версии.');
+    ShowError('Обновите модуль oofix.xmlupd до последней версии.');
     require \$_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';
     return;
 }
@@ -125,9 +124,9 @@ PHP;
     private static function legacyRedirectPhp(string $section): string
     {
         $target = match ($section) {
-            'settings'  => 'crm/ooofix_xmlupd/settings/',
-            'logs'      => 'crm/ooofix_xmlupd/logs/',
-            default     => 'crm/ooofix_xmlupd/documents/',
+            'settings'  => 'crm/oofix_xmlupd/settings/',
+            'logs'      => 'crm/oofix_xmlupd/logs/',
+            default     => 'crm/oofix_xmlupd/documents/',
         };
 
         return <<<PHP

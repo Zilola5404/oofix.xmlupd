@@ -1,12 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use Bitrix\Main\Config\Option;
-use Ooofix\Xmlupd\Cloud\Crm\SmartInvoiceTypeResolver;
-use Ooofix\Xmlupd\Contract\ConfigInterface;
-use Ooofix\Xmlupd\ModuleInfo;
-use Ooofix\Xmlupd\Environment\PortalEnvironment;
+use Oofix\Xmlupd\Cloud\Crm\SmartInvoiceTypeResolver;
+use Oofix\Xmlupd\Contract\ConfigInterface;
+use Oofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Environment\PortalEnvironment;
 
 /** Реализация настроек модуля из b_option. */
 final class ModuleConfig implements ConfigInterface

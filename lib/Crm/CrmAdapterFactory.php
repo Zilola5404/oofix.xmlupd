@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Crm;
+namespace Oofix\Xmlupd\Crm;
 
-use Ooofix\Xmlupd\Cloud\Crm\CloudCrmAdapter;
-use Ooofix\Xmlupd\Contract\CrmAdapterInterface;
-use Ooofix\Xmlupd\Environment\PortalEnvironment;
+use Oofix\Xmlupd\Cloud\Crm\CloudCrmAdapter;
+use Oofix\Xmlupd\Contract\CrmAdapterInterface;
+use Oofix\Xmlupd\Environment\PortalEnvironment;
 
 final class CrmAdapterFactory
 {

@@ -10,9 +10,9 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
 
 IncludeModuleLangFile(__FILE__);
 
-class ooofix_xmlupd extends CModule
+class oofix_xmlupd extends CModule
 {
-    public $MODULE_ID = 'ooofix.xmlupd';
+    public $MODULE_ID = 'oofix.xmlupd';
     public $MODULE_VERSION;
     public $MODULE_VERSION_DATE;
     public $MODULE_NAME;
@@ -28,8 +28,8 @@ class ooofix_xmlupd extends CModule
 
         $this->MODULE_VERSION      = $arModuleVersion['VERSION'];
         $this->MODULE_VERSION_DATE = $arModuleVersion['VERSION_DATE'];
-        $this->MODULE_NAME         = GetMessage('OOOFIX_XMLUPD_MODULE_NAME');
-        $this->MODULE_DESCRIPTION  = GetMessage('OOOFIX_XMLUPD_MODULE_DESCRIPTION');
+        $this->MODULE_NAME         = GetMessage('OOFIX_XMLUPD_MODULE_NAME');
+        $this->MODULE_DESCRIPTION  = GetMessage('OOFIX_XMLUPD_MODULE_DESCRIPTION');
     }
 
     public function DoInstall()
@@ -170,7 +170,7 @@ class ooofix_xmlupd extends CModule
             'main',
             'OnProlog',
             $this->MODULE_ID,
-            'Ooofix\\Xmlupd\\Event\\Ui',
+            'Oofix\\Xmlupd\\Event\\Ui',
             'onProlog'
         );
 
@@ -178,7 +178,7 @@ class ooofix_xmlupd extends CModule
             'main',
             'OnEpilog',
             $this->MODULE_ID,
-            'Ooofix\\Xmlupd\\Event\\Ui',
+            'Oofix\\Xmlupd\\Event\\Ui',
             'onEpilog'
         );
 
@@ -186,7 +186,7 @@ class ooofix_xmlupd extends CModule
             'main',
             'OnBuildGlobalMenu',
             $this->MODULE_ID,
-            'Ooofix\\Xmlupd\\Event\\AdminMenu',
+            'Oofix\\Xmlupd\\Event\\AdminMenu',
             'onBuildGlobalMenu'
         );
 
@@ -194,7 +194,7 @@ class ooofix_xmlupd extends CModule
             'main',
             'OnBuildMenu',
             $this->MODULE_ID,
-            'Ooofix\\Xmlupd\\Event\\PublicMenu',
+            'Oofix\\Xmlupd\\Event\\PublicMenu',
             'onBuildMenu'
         );
 
@@ -202,7 +202,7 @@ class ooofix_xmlupd extends CModule
             'crm',
             'OnAfterCrmControlPanelBuild',
             $this->MODULE_ID,
-            'Ooofix\\Xmlupd\\Event\\CrmMenu',
+            'Oofix\\Xmlupd\\Event\\CrmMenu',
             'onAfterCrmControlPanelBuild'
         );
 
@@ -210,7 +210,7 @@ class ooofix_xmlupd extends CModule
             'crm',
             'OnAfterCrmControlPanelBuild',
             $this->MODULE_ID,
-            'Ooofix\\Xmlupd\\Event\\CrmMenu',
+            'Oofix\\Xmlupd\\Event\\CrmMenu',
             'onAfterCrmControlPanelBuild'
         );
 
@@ -219,7 +219,7 @@ class ooofix_xmlupd extends CModule
                 'crm',
                 'OnAutomationTriggerList',
                 $this->MODULE_ID,
-                'Ooofix\\Xmlupd\\Event\\CrmAutomation',
+                'Oofix\\Xmlupd\\Event\\CrmAutomation',
                 'appendTrigger',
                 100 + $sort,
                 '',
@@ -238,8 +238,8 @@ class ooofix_xmlupd extends CModule
 
         $this->ensureModuleAutoload();
 
-        if (class_exists(\Ooofix\Xmlupd\Automation\TriggerRegistry::class)) {
-            \Ooofix\Xmlupd\Automation\TriggerRegistry::installAll();
+        if (class_exists(\Oofix\Xmlupd\Automation\TriggerRegistry::class)) {
+            \Oofix\Xmlupd\Automation\TriggerRegistry::installAll();
         }
 
         return true;
@@ -253,7 +253,7 @@ class ooofix_xmlupd extends CModule
         $lib = dirname(__DIR__) . '/lib/Install/EventInstaller.php';
         if (is_file($lib)) {
             require_once $lib;
-            \Ooofix\Xmlupd\Install\EventInstaller::uninstallAll($this->MODULE_ID);
+            \Oofix\Xmlupd\Install\EventInstaller::uninstallAll($this->MODULE_ID);
         }
 
         return true;
@@ -266,7 +266,7 @@ class ooofix_xmlupd extends CModule
                 'crm',
                 'OnAutomationTriggerList',
                 $this->MODULE_ID,
-                'Ooofix\\Xmlupd\\Event\\CrmAutomation',
+                'Oofix\\Xmlupd\\Event\\CrmAutomation',
                 'appendTrigger',
                 '',
                 [$triggerClass]
@@ -277,11 +277,11 @@ class ooofix_xmlupd extends CModule
     private function unRegisterUiEvents(): void
     {
         $events = [
-            ['main', 'OnProlog', 'Ooofix\\Xmlupd\\Event\\Ui', 'onProlog'],
-            ['main', 'OnEpilog', 'Ooofix\\Xmlupd\\Event\\Ui', 'onEpilog'],
-            ['main', 'OnBuildGlobalMenu', 'Ooofix\\Xmlupd\\Event\\AdminMenu', 'onBuildGlobalMenu'],
-            ['main', 'OnBuildMenu', 'Ooofix\\Xmlupd\\Event\\PublicMenu', 'onBuildMenu'],
-            ['crm', 'OnAfterCrmControlPanelBuild', 'Ooofix\\Xmlupd\\Event\\CrmMenu', 'onAfterCrmControlPanelBuild'],
+            ['main', 'OnProlog', 'Oofix\\Xmlupd\\Event\\Ui', 'onProlog'],
+            ['main', 'OnEpilog', 'Oofix\\Xmlupd\\Event\\Ui', 'onEpilog'],
+            ['main', 'OnBuildGlobalMenu', 'Oofix\\Xmlupd\\Event\\AdminMenu', 'onBuildGlobalMenu'],
+            ['main', 'OnBuildMenu', 'Oofix\\Xmlupd\\Event\\PublicMenu', 'onBuildMenu'],
+            ['crm', 'OnAfterCrmControlPanelBuild', 'Oofix\\Xmlupd\\Event\\CrmMenu', 'onAfterCrmControlPanelBuild'],
         ];
 
         foreach ($events as [$module, $event, $class, $method]) {
@@ -315,12 +315,12 @@ class ooofix_xmlupd extends CModule
         }
 
         include $defaultsFile;
-        if (empty($ooofix_xmlupd_default_option) || !is_array($ooofix_xmlupd_default_option)) {
+        if (empty($oofix_xmlupd_default_option) || !is_array($oofix_xmlupd_default_option)) {
             return true;
         }
 
-        foreach ($ooofix_xmlupd_default_option as $name => $value) {
-            $marker = '__OOOFIX_XMLUPD_UNSET__';
+        foreach ($oofix_xmlupd_default_option as $name => $value) {
+            $marker = '__OOFIX_XMLUPD_UNSET__';
             if (\Bitrix\Main\Config\Option::get($this->MODULE_ID, $name, $marker) === $marker) {
                 \Bitrix\Main\Config\Option::set($this->MODULE_ID, $name, (string)$value);
             }
@@ -335,7 +335,7 @@ class ooofix_xmlupd extends CModule
 
     public function InstallActivities()
     {
-        $source = __DIR__ . '/activities/ooofixxmlupdgenerate';
+        $source = __DIR__ . '/activities/oofixxmlupdgenerate';
         if (!is_dir($source)) {
             return true;
         }
@@ -355,7 +355,7 @@ class ooofix_xmlupd extends CModule
 
             CopyDirFiles(
                 $source,
-                $root . '/ooofixxmlupdgenerate',
+                $root . '/oofixxmlupdgenerate',
                 true,
                 true
             );
@@ -367,8 +367,8 @@ class ooofix_xmlupd extends CModule
     public function UnInstallActivities()
     {
         foreach ([
-            '/local/activities/ooofixxmlupdgenerate',
-            '/bitrix/activities/ooofixxmlupdgenerate',
+            '/local/activities/oofixxmlupdgenerate',
+            '/bitrix/activities/oofixxmlupdgenerate',
             '/local/activities/xmldocgenerateupd',
             '/bitrix/activities/xmldocgenerateupd',
         ] as $relPath) {
@@ -392,7 +392,7 @@ class ooofix_xmlupd extends CModule
 
         CopyDirFiles(
             __DIR__ . '/js',
-            $_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/ooofix/xmlupd',
+            $_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/oofix/xmlupd',
             true,
             true
         );
@@ -404,7 +404,7 @@ class ooofix_xmlupd extends CModule
             false
         );
 
-        $cssTarget = $_SERVER['DOCUMENT_ROOT'] . '/bitrix/css/ooofix/xmlupd';
+        $cssTarget = $_SERVER['DOCUMENT_ROOT'] . '/bitrix/css/oofix/xmlupd';
         if (!is_dir($cssTarget)) {
             mkdir($cssTarget, BX_DIR_PERMISSIONS, true);
         }
@@ -416,14 +416,16 @@ class ooofix_xmlupd extends CModule
             true
         );
 
-        $crmPublic = __DIR__ . '/public/crm/ooofix_xmlupd';
-        if (is_dir($crmPublic)) {
-            CopyDirFiles(
-                $crmPublic,
-                $_SERVER['DOCUMENT_ROOT'] . '/crm/ooofix_xmlupd',
-                true,
-                true
-            );
+        foreach (['oofix_xmlupd', 'ooofix_vendor_xml'] as $crmDir) {
+            $crmPublic = __DIR__ . '/public/crm/' . $crmDir;
+            if (is_dir($crmPublic)) {
+                CopyDirFiles(
+                    $crmPublic,
+                    $_SERVER['DOCUMENT_ROOT'] . '/crm/' . $crmDir,
+                    true,
+                    true
+                );
+            }
         }
 
         $this->installPortalPublicPages();
@@ -432,7 +434,7 @@ class ooofix_xmlupd extends CModule
     }
 
     /**
-     * Публичные страницы раздела в DOCUMENT_ROOT (/crm/ooofix_xmlupd/*).
+     * Публичные страницы раздела в DOCUMENT_ROOT (/crm/oofix_xmlupd/*).
      * Логика — в install/public/xml_documents/ модуля.
      */
     private function installPortalPublicPages(): void
@@ -440,7 +442,7 @@ class ooofix_xmlupd extends CModule
         $installer = dirname(__DIR__) . '/lib/Install/SiteSectionInstaller.php';
         if (is_file($installer)) {
             require_once $installer;
-            \Ooofix\Xmlupd\Install\SiteSectionInstaller::install();
+            \Oofix\Xmlupd\Install\SiteSectionInstaller::install();
         }
     }
 
@@ -448,20 +450,20 @@ class ooofix_xmlupd extends CModule
     {
         $this->ensureModuleAutoload();
 
-        if (class_exists(\Ooofix\Xmlupd\Install\UrlRewriteInstaller::class)) {
-            \Ooofix\Xmlupd\Install\UrlRewriteInstaller::install($this->MODULE_ID);
+        if (class_exists(\Oofix\Xmlupd\Install\UrlRewriteInstaller::class)) {
+            \Oofix\Xmlupd\Install\UrlRewriteInstaller::install($this->MODULE_ID);
         }
 
-        if (class_exists(\Ooofix\Xmlupd\Install\ModuleRightsInstaller::class)) {
-            \Ooofix\Xmlupd\Install\ModuleRightsInstaller::install($this->MODULE_ID);
+        if (class_exists(\Oofix\Xmlupd\Install\ModuleRightsInstaller::class)) {
+            \Oofix\Xmlupd\Install\ModuleRightsInstaller::install($this->MODULE_ID);
         }
 
-        if (class_exists(\Ooofix\Xmlupd\Install\LeftMenuExtInstaller::class)) {
-            \Ooofix\Xmlupd\Install\LeftMenuExtInstaller::install();
+        if (class_exists(\Oofix\Xmlupd\Install\LeftMenuExtInstaller::class)) {
+            \Oofix\Xmlupd\Install\LeftMenuExtInstaller::install();
         }
 
-        if (class_exists(\Ooofix\Xmlupd\Install\InitPhpInstaller::class)) {
-            \Ooofix\Xmlupd\Install\InitPhpInstaller::install();
+        if (class_exists(\Oofix\Xmlupd\Install\InitPhpInstaller::class)) {
+            \Oofix\Xmlupd\Install\InitPhpInstaller::install();
         }
     }
 
@@ -471,7 +473,7 @@ class ooofix_xmlupd extends CModule
         $urlRewrite = $libDir . '/UrlRewriteInstaller.php';
         if (is_file($urlRewrite)) {
             require_once $urlRewrite;
-            \Ooofix\Xmlupd\Install\UrlRewriteInstaller::uninstall();
+            \Oofix\Xmlupd\Install\UrlRewriteInstaller::uninstall();
         }
     }
 
@@ -482,21 +484,21 @@ class ooofix_xmlupd extends CModule
             $_SERVER['DOCUMENT_ROOT'] . '/bitrix/admin'
         );
 
-        if (is_dir($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/ooofix/xmlupd')) {
-            DeleteDirFilesEx('/bitrix/js/ooofix/xmlupd');
+        if (is_dir($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/oofix/xmlupd')) {
+            DeleteDirFilesEx('/bitrix/js/oofix/xmlupd');
         }
 
         if (is_dir($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/vendor/xmldoc')) {
             DeleteDirFilesEx('/bitrix/js/vendor/xmldoc');
         }
 
-        $toolsFile = $_SERVER['DOCUMENT_ROOT'] . '/bitrix/tools/ooofix_xmlupd_generate.php';
+        $toolsFile = $_SERVER['DOCUMENT_ROOT'] . '/bitrix/tools/oofix_xmlupd_generate.php';
         if (is_file($toolsFile)) {
             @unlink($toolsFile);
         }
 
         foreach ([
-            'ooofix_xmlupd_settings_api.php',
+            'oofix_xmlupd_settings_api.php',
             'vendor_xml_generate.php',
             'ooofix_vendor_xml_generate.php',
             'ooofix_vendor_xml_settings_api.php',
@@ -507,8 +509,8 @@ class ooofix_xmlupd extends CModule
             }
         }
 
-        if (is_dir($_SERVER['DOCUMENT_ROOT'] . '/bitrix/css/ooofix/xmlupd')) {
-            DeleteDirFilesEx('/bitrix/css/ooofix/xmlupd');
+        if (is_dir($_SERVER['DOCUMENT_ROOT'] . '/bitrix/css/oofix/xmlupd')) {
+            DeleteDirFilesEx('/bitrix/css/oofix/xmlupd');
         }
 
         if (is_dir($_SERVER['DOCUMENT_ROOT'] . '/bitrix/css/ooofix/vendorxml')) {
@@ -518,10 +520,10 @@ class ooofix_xmlupd extends CModule
         $portalInstaller = dirname(__DIR__) . '/lib/Install/SiteSectionInstaller.php';
         if (is_file($portalInstaller)) {
             require_once $portalInstaller;
-            \Ooofix\Xmlupd\Install\SiteSectionInstaller::uninstall();
+            \Oofix\Xmlupd\Install\SiteSectionInstaller::uninstall();
         } else {
             foreach ([
-                '/crm/ooofix_xmlupd',
+                '/crm/oofix_xmlupd',
                 '/crm/ooofix_vendor_xml',
                 '/crm/xml_documents',
                 '/xml_documents',
@@ -532,12 +534,12 @@ class ooofix_xmlupd extends CModule
             }
         }
 
-        if (class_exists(\Ooofix\Xmlupd\Install\LeftMenuExtInstaller::class)) {
-            \Ooofix\Xmlupd\Install\LeftMenuExtInstaller::uninstall();
+        if (class_exists(\Oofix\Xmlupd\Install\LeftMenuExtInstaller::class)) {
+            \Oofix\Xmlupd\Install\LeftMenuExtInstaller::uninstall();
         }
 
-        if (class_exists(\Ooofix\Xmlupd\Install\InitPhpInstaller::class)) {
-            \Ooofix\Xmlupd\Install\InitPhpInstaller::uninstall();
+        if (class_exists(\Oofix\Xmlupd\Install\InitPhpInstaller::class)) {
+            \Oofix\Xmlupd\Install\InitPhpInstaller::uninstall();
         }
 
         $this->uninstallInfrastructure();
@@ -551,10 +553,10 @@ class ooofix_xmlupd extends CModule
             return true;
         }
 
-        $smartTypeId = (int)\Bitrix\Main\Config\Option::get('ooofix.xmlupd', 'smart_invoice_type_id', '31');
+        $smartTypeId = (int)\Bitrix\Main\Config\Option::get('oofix.xmlupd', 'smart_invoice_type_id', '31');
 
-        if (class_exists(\Ooofix\Xmlupd\Install\UserFieldInstaller::class)) {
-            \Ooofix\Xmlupd\Install\UserFieldInstaller::installAll($smartTypeId);
+        if (class_exists(\Oofix\Xmlupd\Install\UserFieldInstaller::class)) {
+            \Oofix\Xmlupd\Install\UserFieldInstaller::installAll($smartTypeId);
 
             return true;
         }
@@ -604,23 +606,23 @@ class ooofix_xmlupd extends CModule
     {
         $this->ensureModuleAutoload();
 
-        if (!class_exists(\Ooofix\Xmlupd\Install\InstallEnvironment::class)) {
+        if (!class_exists(\Oofix\Xmlupd\Install\InstallEnvironment::class)) {
             return;
         }
 
-        \Ooofix\Xmlupd\Install\InstallEnvironment::apply($this->MODULE_ID);
+        \Oofix\Xmlupd\Install\InstallEnvironment::apply($this->MODULE_ID);
     }
 
     /** Подключает autoload модуля (install/index.php не загружает include.php автоматически). */
     private function ensureModuleAutoload(): void
     {
-        if (class_exists(\Ooofix\Xmlupd\Automation\TriggerRegistry::class, false)) {
+        if (class_exists(\Oofix\Xmlupd\Automation\TriggerRegistry::class, false)) {
             return;
         }
 
         Loader::includeModule($this->MODULE_ID);
 
-        if (!class_exists(\Ooofix\Xmlupd\Automation\TriggerRegistry::class, false)) {
+        if (!class_exists(\Oofix\Xmlupd\Automation\TriggerRegistry::class, false)) {
             $includeFile = dirname(__DIR__) . '/include.php';
             if (is_file($includeFile)) {
                 require_once $includeFile;
@@ -632,8 +634,8 @@ class ooofix_xmlupd extends CModule
     {
         $this->ensureModuleAutoload();
 
-        if (class_exists(\Ooofix\Xmlupd\Install\LegacyModuleMigration::class)) {
-            \Ooofix\Xmlupd\Install\LegacyModuleMigration::cleanupLegacyArtifacts();
+        if (class_exists(\Oofix\Xmlupd\Install\LegacyModuleMigration::class)) {
+            \Oofix\Xmlupd\Install\LegacyModuleMigration::cleanupLegacyArtifacts();
         }
     }
 
@@ -641,8 +643,8 @@ class ooofix_xmlupd extends CModule
     {
         $this->ensureModuleAutoload();
 
-        if (class_exists(\Ooofix\Xmlupd\Install\LegacyModuleMigration::class)) {
-            \Ooofix\Xmlupd\Install\LegacyModuleMigration::run($this->MODULE_ID);
+        if (class_exists(\Oofix\Xmlupd\Install\LegacyModuleMigration::class)) {
+            \Oofix\Xmlupd\Install\LegacyModuleMigration::run($this->MODULE_ID);
         }
     }
 
@@ -656,16 +658,16 @@ class ooofix_xmlupd extends CModule
     {
         $this->ensureModuleAutoload();
 
-        if (class_exists(\Ooofix\Xmlupd\Automation\TriggerRegistry::class)) {
-            return \Ooofix\Xmlupd\Automation\TriggerRegistry::triggerClasses();
+        if (class_exists(\Oofix\Xmlupd\Automation\TriggerRegistry::class)) {
+            return \Oofix\Xmlupd\Automation\TriggerRegistry::triggerClasses();
         }
 
         return [
-            'Ooofix\\Xmlupd\\Automation\\Trigger\\UpdGeneratedTrigger',
-            'Ooofix\\Xmlupd\\Automation\\Trigger\\EdoSentTrigger',
-            'Ooofix\\Xmlupd\\Automation\\Trigger\\EdoDeliveredTrigger',
-            'Ooofix\\Xmlupd\\Automation\\Trigger\\EdoAcceptedTrigger',
-            'Ooofix\\Xmlupd\\Automation\\Trigger\\EdoRejectedTrigger',
+            'Oofix\\Xmlupd\\Automation\\Trigger\\UpdGeneratedTrigger',
+            'Oofix\\Xmlupd\\Automation\\Trigger\\EdoSentTrigger',
+            'Oofix\\Xmlupd\\Automation\\Trigger\\EdoDeliveredTrigger',
+            'Oofix\\Xmlupd\\Automation\\Trigger\\EdoAcceptedTrigger',
+            'Oofix\\Xmlupd\\Automation\\Trigger\\EdoRejectedTrigger',
         ];
     }
 }
@@ -675,11 +677,11 @@ class ooofix_xmlupd extends CModule
  *
  * @return array<string, string>
  */
-function ooofix_xmlupd_GetModuleRightList(): array
+function oofix_xmlupd_GetModuleRightList(): array
 {
     return [
-        'D' => GetMessage('OOOFIX_XMLUPD_RIGHT_DENIED'),
-        'R' => GetMessage('OOOFIX_XMLUPD_RIGHT_READ'),
-        'W' => GetMessage('OOOFIX_XMLUPD_RIGHT_WRITE'),
+        'D' => GetMessage('OOFIX_XMLUPD_RIGHT_DENIED'),
+        'R' => GetMessage('OOFIX_XMLUPD_RIGHT_READ'),
+        'W' => GetMessage('OOFIX_XMLUPD_RIGHT_WRITE'),
     ];
 }

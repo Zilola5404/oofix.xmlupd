@@ -1,12 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
 /** Пункт «XML Документы» в .left.menu_ext.php портала. */
 final class LeftMenuExtInstaller
 {
-    public const MARKER = 'OOOFIX_XMLUPD_MENU_EXT';
-    public const INCLUDE_FILE = '/local/php_interface/include/ooofix_xmlupd_menu.php';
+    public const MARKER = 'OOFIX_XMLUPD_MENU_EXT';
+    public const INCLUDE_FILE = '/local/php_interface/include/oofix_xmlupd_menu.php';
 
     public static function install(): void
     {
@@ -61,12 +61,12 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
     return;
 }
 
-if (!\Bitrix\Main\Loader::includeModule('ooofix.xmlupd')) {
+if (!\Bitrix\Main\Loader::includeModule('oofix.xmlupd')) {
     return;
 }
 
-use Ooofix\Xmlupd\Admin\ModuleAccess;
-use Ooofix\Xmlupd\Portal\PortalRoutes;
+use Oofix\Xmlupd\Admin\ModuleAccess;
+use Oofix\Xmlupd\Portal\PortalRoutes;
 
 if (!ModuleAccess::canRead()) {
     return;

@@ -1,11 +1,11 @@
 <?php
 
-namespace Ooofix\Xmlupd\Admin;
+namespace Oofix\Xmlupd\Admin;
 
 use Bitrix\Main\Config\Option;
-use Ooofix\Xmlupd\DocumentTypeRegistry;
-use Ooofix\Xmlupd\ModuleInfo;
-use Ooofix\Xmlupd\Portal\PortalRoutes;
+use Oofix\Xmlupd\DocumentTypeRegistry;
+use Oofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Portal\PortalRoutes;
 
 /** Единый сервис настроек модуля для админки и портала. */
 final class SettingsService
@@ -126,14 +126,14 @@ final class SettingsService
     /** @return array{success: bool, message: string, sp_id?: int} */
     public static function detectSmartInvoiceAction(): array
     {
-        if (!class_exists(\Ooofix\Xmlupd\Cloud\Crm\SmartInvoiceTypeResolver::class)) {
+        if (!class_exists(\Oofix\Xmlupd\Cloud\Crm\SmartInvoiceTypeResolver::class)) {
             return [
                 'success' => false,
                 'message' => 'Автоопределение СП недоступно в этом окружении',
             ];
         }
 
-        $detected = \Ooofix\Xmlupd\Cloud\Crm\SmartInvoiceTypeResolver::detectFromCrm();
+        $detected = \Oofix\Xmlupd\Cloud\Crm\SmartInvoiceTypeResolver::detectFromCrm();
         if ($detected > 0) {
             Option::set(self::MODULE_ID, 'smart_invoice_type_id', (string)$detected);
             self::installUserFields();

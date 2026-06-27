@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Address;
+namespace Oofix\Xmlupd\Address;
 
 /** Разбор однострочного адреса CRM и приведение полей к лимитам XSD АдрРФ */
 final class AddressComponentParser

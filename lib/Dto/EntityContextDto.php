@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Dto;
+namespace Oofix\Xmlupd\Dto;
 
 /** Контекст CRM-сущности. XMLDOC-27 */
 final class EntityContextDto

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Crm;
+namespace Oofix\Xmlupd\Crm;
 
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Contract\CrmAdapterInterface;
-use Ooofix\Xmlupd\DocumentTypeRegistry;
+use Oofix\Xmlupd\Contract\CrmAdapterInterface;
+use Oofix\Xmlupd\DocumentTypeRegistry;
 
 /** Адаптер CRM для коробочной установки. */
 final class OnPremCrmAdapter implements CrmAdapterInterface

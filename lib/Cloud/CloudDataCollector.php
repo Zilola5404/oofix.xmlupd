@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Cloud;
+namespace Oofix\Xmlupd\Cloud;
 
 use Bitrix\Crm\Service\Container;
-use Ooofix\Xmlupd\Crm\RequisiteAddressResolver;
-use Ooofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\Crm\RequisiteAddressResolver;
+use Oofix\Xmlupd\DataCollector;
 
 /**
  * Сбор данных CRM через Service API (Factory) — предпочтительно для облака.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Admin;
+namespace Oofix\Xmlupd\Admin;
 
 /** Схема полей настроек — единый источник для UI и валидации. */
 final class SettingsFieldRegistry
@@ -9,11 +9,9 @@ final class SettingsFieldRegistry
     public static function sections(): array
     {
         return [
-            'seller'     => ['title' => 'Организация и подписант', 'sort' => 100],
-            'crm'        => ['title' => 'CRM и смарт-процессы', 'sort' => 200],
-            'document'   => ['title' => 'Параметры генерации', 'sort' => 300],
-            'xml'        => ['title' => 'XML и XSD', 'sort' => 400],
-            'environment'=> ['title' => 'Окружение', 'sort' => 500],
+            'seller'          => ['title' => 'Организация и подписант', 'sort' => 100],
+            'crm_generation'  => ['title' => 'CRM и генерация', 'sort' => 200],
+            'xml_env'         => ['title' => 'XML и окружение', 'sort' => 300],
         ];
     }
 
@@ -88,7 +86,7 @@ final class SettingsFieldRegistry
                 'validate'=> ['enum' => ['requisite', 'dadata', 'text']],
             ],
             'smart_invoice_type_id' => [
-                'section' => 'crm',
+                'section' => 'crm_generation',
                 'type'    => 'crm_dynamic_type',
                 'label'   => 'Смарт-процесс «Счета»',
                 'hint'    => 'Выберите из списка CRM или нажмите «Определить СП»',
@@ -96,20 +94,20 @@ final class SettingsFieldRegistry
                 'validate'=> ['integer' => true, 'min' => 1],
             ],
             'publish_timeline' => [
-                'section' => 'crm',
+                'section' => 'crm_generation',
                 'type'    => 'checkbox',
                 'label'   => 'Публиковать в таймлайн CRM',
                 'default' => 'Y',
             ],
             'upd_function' => [
-                'section' => 'document',
+                'section' => 'crm_generation',
                 'type'    => 'string',
                 'label'   => 'Функция документа (Функция)',
                 'default' => 'СЧФДОП',
                 'validate'=> ['maxLength' => 32],
             ],
             'calculation_mode' => [
-                'section' => 'document',
+                'section' => 'crm_generation',
                 'type'    => 'select',
                 'label'   => 'Режим расчёта сумм УПД',
                 'options' => [
@@ -120,7 +118,7 @@ final class SettingsFieldRegistry
                 'validate'=> ['enum' => ['1C', 'BITRIX24']],
             ],
             'xml_format_version' => [
-                'section' => 'xml',
+                'section' => 'xml_env',
                 'type'    => 'select',
                 'label'   => 'Версия XML УПД (ВерсФорм)',
                 'options' => [
@@ -131,7 +129,7 @@ final class SettingsFieldRegistry
                 'validate'=> ['enum' => ['5.03', '5.02']],
             ],
             'xsd_schema_revision' => [
-                'section' => 'xml',
+                'section' => 'xml_env',
                 'type'    => 'select',
                 'label'   => 'Ревизия XSD (5.03)',
                 'options' => [
@@ -143,7 +141,7 @@ final class SettingsFieldRegistry
                 'validate'=> ['enum' => ['auto', '03_05', '03_04']],
             ],
             'xsd_path' => [
-                'section' => 'xml',
+                'section' => 'xml_env',
                 'type'    => 'string',
                 'label'   => 'Путь к XSD (override)',
                 'hint'    => 'Пусто — из config/schemas модуля',
@@ -151,7 +149,7 @@ final class SettingsFieldRegistry
                 'validate'=> ['maxLength' => 512],
             ],
             'file_encoding' => [
-                'section' => 'xml',
+                'section' => 'xml_env',
                 'type'    => 'select',
                 'label'   => 'Кодировка XML',
                 'options' => [
@@ -162,7 +160,7 @@ final class SettingsFieldRegistry
                 'validate'=> ['enum' => ['windows-1251', 'UTF-8']],
             ],
             'crm_adapter' => [
-                'section' => 'environment',
+                'section' => 'xml_env',
                 'type'    => 'select',
                 'label'   => 'Режим CRM-адаптера',
                 'options' => [
@@ -174,7 +172,7 @@ final class SettingsFieldRegistry
                 'validate'=> ['enum' => ['auto', 'cloud', 'onprem']],
             ],
             'cloud_rest_webhook' => [
-                'section' => 'environment',
+                'section' => 'xml_env',
                 'type'    => 'string',
                 'label'   => 'REST webhook (облако)',
                 'hint'    => 'https://portal.bitrix24.ru/rest/1/xxx/',

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use Bitrix\Crm\Service\Container;
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Environment\PortalEnvironment;
+use Oofix\Xmlupd\Environment\PortalEnvironment;
 
 /** Проверка прав CRM перед генерацией УПД */
 class CrmPermissions

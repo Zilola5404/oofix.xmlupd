@@ -1,7 +1,7 @@
 <?php
 
 /** Значения настроек модуля по умолчанию */
-$ooofix_xmlupd_default_option = [
+$oofix_xmlupd_default_option = [
     'dadata_api_key'        => '',
     'seller_requisite_id'   => '',
     'signatory_mode'        => 'settings', // settings | by_position | current_user

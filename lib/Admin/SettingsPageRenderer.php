@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Admin;
+namespace Oofix\Xmlupd\Admin;
 
 use Bitrix\Main\Page\Asset;
 use Bitrix\Main\UI\Extension;
-use Ooofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\ModuleInfo;
 
 /** UI настроек (схема + AJAX) для портала и админки. */
 final class SettingsPageRenderer
@@ -36,6 +36,15 @@ final class SettingsPageRenderer
         $sections = SettingsFieldRegistry::sections();
         uasort($sections, static fn($a, $b) => ($a['sort'] ?? 0) <=> ($b['sort'] ?? 0));
         $fields = SettingsFieldRegistry::fields();
+
+        if ($layout === 'admin') {
+            self::echoAdminInlineStyles();
+            $cssHref = self::resolveCssPublicPath();
+            if ($cssHref !== '') {
+                echo '<link rel="stylesheet" href="' . htmlspecialcharsbx($cssHref) . '">';
+            }
+            echo '<div class="adm-detail-content ox-upd-settings-adm-shell">';
+        }
         ?>
         <div class="<?= htmlspecialcharsbx($rootClass) ?>" id="ox-upd-settings"
             data-ajax="<?= $useAjax ? 'Y' : 'N' ?>"
@@ -52,12 +61,20 @@ final class SettingsPageRenderer
                 </div>
             <?php endif; ?>
 
-            <form class="ox-upd-settings__form" id="ox-upd-settings-form" method="post" action="">
+            <form class="ox-upd-settings__form settings-form" id="ox-upd-settings-form" method="post" action="">
                 <?= bitrix_sessid_post() ?>
-                <div class="ox-upd-settings__grid">
+                <div class="ox-upd-settings__form-body">
+                    <div class="ox-upd-settings__grid">
                     <?php foreach ($sections as $sectionId => $section): ?>
-                        <section class="ox-upd-settings__card" data-section="<?= htmlspecialcharsbx($sectionId) ?>">
+                        <?php
+                        $cardClass = 'ox-upd-settings__card';
+                        if ($sectionId === 'crm_generation') {
+                            $cardClass .= ' ox-upd-settings__card--primary';
+                        }
+                        ?>
+                        <section class="<?= htmlspecialcharsbx($cardClass) ?>" data-section="<?= htmlspecialcharsbx($sectionId) ?>">
                             <h2 class="ox-upd-settings__card-title"><?= htmlspecialcharsbx($section['title']) ?></h2>
+                            <div class="ox-upd-settings__card-fields">
                             <?php foreach ($fields as $code => $field): ?>
                                 <?php if (($field['section'] ?? '') !== $sectionId) {
                                     continue;
@@ -70,18 +87,24 @@ final class SettingsPageRenderer
                                     (string)($displayLabels[$code] ?? '')
                                 ); ?>
                             <?php endforeach; ?>
+                            </div>
                         </section>
                     <?php endforeach; ?>
+                    </div>
                 </div>
 
                 <?php if ($canWrite): ?>
-                    <div class="ox-upd-settings__actions">
-                        <button type="submit" name="save" value="Y" class="ui-btn ui-btn-success">Сохранить</button>
+                    <div class="ox-upd-settings__form-footer">
+                        <button type="submit" name="save" value="Y"
+                            class="ui-btn ui-btn-primary ui-btn-md ox-upd-settings__submit">Сохранить</button>
                     </div>
                 <?php endif; ?>
             </form>
         </div>
         <?php
+        if ($layout === 'admin') {
+            echo '</div>';
+        }
     }
 
     /**
@@ -100,11 +123,17 @@ final class SettingsPageRenderer
         $disabled = $canWrite ? '' : 'disabled';
         $readonly = $canWrite ? '' : 'readonly';
         $display = $displayLabel !== '' ? $displayLabel : ($value !== '' ? $value : '—');
+        $fieldClass = 'ox-upd-settings__field ox-upd-settings__form-group';
+        if (in_array($type, ['user', 'crm_dynamic_type', 'password'], true)) {
+            $fieldClass .= ' ox-upd-settings__field--wide';
+        }
         ?>
-        <div class="ox-upd-settings__field" data-field="<?= htmlspecialcharsbx($code) ?>">
+        <div class="<?= $fieldClass ?>" data-field="<?= htmlspecialcharsbx($code) ?>">
+            <?php if ($type !== 'checkbox'): ?>
             <label class="ox-upd-settings__label" for="ox-field-<?= htmlspecialcharsbx($code) ?>">
                 <?= htmlspecialcharsbx($label) ?>
             </label>
+            <?php endif; ?>
 
             <?php if ($type === 'select'): ?>
                 <div class="ui-ctl ui-ctl-dropdown ui-ctl-w100 ox-upd-settings__select">
@@ -120,10 +149,12 @@ final class SettingsPageRenderer
                 </div>
             <?php elseif ($type === 'checkbox'): ?>
                 <label class="ox-upd-settings__checkbox">
-                    <input type="checkbox" id="ox-field-<?= htmlspecialcharsbx($code) ?>"
+                    <input type="checkbox" class="ox-upd-settings__checkbox-input"
+                        id="ox-field-<?= htmlspecialcharsbx($code) ?>"
                         name="<?= htmlspecialcharsbx($code) ?>" value="Y"
                         <?= $value === 'Y' ? 'checked' : '' ?> <?= $disabled ?>>
-                    <?= htmlspecialcharsbx($label) ?>
+                    <span class="ox-upd-settings__checkbox-box" aria-hidden="true"></span>
+                    <span class="ox-upd-settings__checkbox-text"><?= htmlspecialcharsbx($label) ?></span>
                 </label>
             <?php elseif ($type === 'crm_dynamic_type'): ?>
                 <div class="ui-ctl ui-ctl-dropdown ui-ctl-w100 ox-upd-settings__select">
@@ -161,10 +192,10 @@ final class SettingsPageRenderer
                     </div>
                     <?php if ($canWrite): ?>
                         <div class="ox-upd-settings__crm-actions">
-                            <button type="button" class="ui-btn ui-btn-primary ui-btn-xs ox-upd-settings__crm-select"
+                            <button type="button" class="ui-btn ui-btn-primary ui-btn-xs ox-upd-settings__crm-select ox-upd-settings__btn-primary"
                                 data-crm-select="<?= htmlspecialcharsbx($code) ?>"
                                 data-crm-select-type="user">Изменить</button>
-                            <button type="button" class="ui-btn ui-btn-link ui-btn-xs ox-upd-settings__crm-clear"
+                            <button type="button" class="ui-btn ui-btn-link ui-btn-xs ox-upd-settings__crm-clear ox-upd-settings__btn-ghost"
                                 data-crm-clear="<?= htmlspecialcharsbx($code) ?>"
                                 <?= $value === '' ? 'hidden' : '' ?>>Очистить</button>
                         </div>
@@ -193,11 +224,27 @@ final class SettingsPageRenderer
             || (isset($_REQUEST['IFRAME_TYPE']) && $_REQUEST['IFRAME_TYPE'] === 'SIDE_SLIDER');
     }
 
+    /** Ранняя регистрация CSS для /bitrix/admin/settings.php (до вывода контента). */
+    public static function registerAdminAssets(): void
+    {
+        global $APPLICATION;
+
+        $css = self::resolveCssPublicPath();
+        if ($css === '') {
+            return;
+        }
+
+        if (is_object($APPLICATION) && method_exists($APPLICATION, 'SetAdditionalCSS')) {
+            $APPLICATION->SetAdditionalCSS($css);
+        }
+
+        Asset::getInstance()->addCss($css);
+    }
+
     /** @param array<string, mixed> $context */
     private static function loadAssets(array $context): void
     {
         $asset = Asset::getInstance();
-        $version = ModuleInfo::version();
 
         \CJSCore::Init(['ui.buttons', 'ui.forms', 'ui.alerts', 'ui.notification']);
         Extension::load([
@@ -207,10 +254,9 @@ final class SettingsPageRenderer
             'ui.notification',
         ]);
 
-        foreach (['/bitrix/css/ooofix/xmlupd/settings.css'] as $css) {
-            if (is_file($_SERVER['DOCUMENT_ROOT'] . $css)) {
-                $asset->addCss($css . '?v=' . rawurlencode($version));
-            }
+        $css = self::resolveCssPublicPath();
+        if ($css !== '') {
+            $asset->addCss($css);
         }
 
         $jsPath = self::resolveJsPath();
@@ -231,13 +277,66 @@ final class SettingsPageRenderer
                 'moduleId'     => SettingsService::MODULE_ID,
                 'useAjax'      => false,
                 'dynamicTypes' => $dynamicTypes,
-                'apiUrl'       => $siteDir . 'bitrix/tools/ooofix_xmlupd_settings_api.php',
+                'apiUrl'       => $siteDir . 'bitrix/tools/oofix_xmlupd_settings_api.php',
                 'sessid'       => bitrix_sessid(),
             ]) . ';</script>'
             . '<script>BX.ready(function(){if(window.OX_UPD_SETTINGS_BOOT){window.OX_UPD_SETTINGS_BOOT();}});</script>',
             true,
             \Bitrix\Main\Page\AssetLocation::AFTER_JS
         );
+    }
+
+    /** Публичный URL settings.css (самый свежий файл + cache-bust по mtime). */
+    public static function resolveCssPublicPath(): string
+    {
+        $version = ModuleInfo::version();
+        $siteDir = defined('SITE_DIR') ? (string)SITE_DIR : '/';
+        if (!str_ends_with($siteDir, '/')) {
+            $siteDir .= '/';
+        }
+
+        $candidates = [];
+        $localRel = getLocalPath('modules/oofix.xmlupd/install/css/settings.css');
+        if (is_string($localRel) && $localRel !== '') {
+            $candidates[] = $localRel;
+        }
+        $candidates[] = '/local/modules/oofix.xmlupd/install/css/settings.css';
+        $candidates[] = '/bitrix/css/oofix/xmlupd/settings.css';
+
+        $bestRel = '';
+        $bestMtime = 0;
+        foreach ($candidates as $rel) {
+            $path = $_SERVER['DOCUMENT_ROOT'] . $rel;
+            if (!is_file($path)) {
+                continue;
+            }
+            $mtime = (int)filemtime($path);
+            if ($mtime >= $bestMtime) {
+                $bestMtime = $mtime;
+                $bestRel = $rel;
+            }
+        }
+
+        if ($bestRel === '') {
+            return '';
+        }
+
+        return $siteDir . ltrim($bestRel, '/')
+            . '?v=' . rawurlencode($version . '.' . $bestMtime);
+    }
+
+    /** Критичные стили админки inline — если внешний CSS закэширован или не подключился. */
+    private static function echoAdminInlineStyles(): void
+    {
+        echo <<<'CSS'
+<style id="ox-upd-admin-settings-inline">
+#ox-upd-settings.ox-upd-settings--admin .ox-upd-settings__form.settings-form{background:transparent!important;border:0!important;box-shadow:none!important}
+#ox-upd-settings.ox-upd-settings--admin .ox-upd-settings__card,
+#ox-upd-settings.ox-upd-settings--admin .ox-upd-settings__card--primary{background:transparent!important;border:0!important;box-shadow:none!important}
+#ox-upd-settings.ox-upd-settings--admin .ox-upd-settings__grid{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,1fr)!important;gap:10px;width:100%}
+#ox-upd-settings.ox-upd-settings--admin .ox-upd-settings__form-footer{background:transparent!important;border-top:1px solid #dce2e8}
+</style>
+CSS;
     }
 
     private static function resolveJsPath(): string
@@ -248,10 +347,10 @@ final class SettingsPageRenderer
         }
         $version = ModuleInfo::version();
 
-        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/ooofix/xmlupd/settings.js')) {
-            return $siteDir . 'bitrix/js/ooofix/xmlupd/settings.js?v=' . rawurlencode($version);
+        if (is_file($_SERVER['DOCUMENT_ROOT'] . '/bitrix/js/oofix/xmlupd/settings.js')) {
+            return $siteDir . 'bitrix/js/oofix/xmlupd/settings.js?v=' . rawurlencode($version);
         }
 
-        return $siteDir . 'local/modules/ooofix.xmlupd/install/js/settings.js?v=' . rawurlencode($version);
+        return $siteDir . 'local/modules/oofix.xmlupd/install/js/settings.js?v=' . rawurlencode($version);
     }
 }

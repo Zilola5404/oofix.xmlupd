@@ -2,7 +2,7 @@
 /**
  * Ручная установка activity «Сформировать УПД (XML)» для БП/роботов CRM.
  * Запуск один раз из браузера (под администратором):
- * /local/modules/ooofix.xmlupd/install/tools/install_activities.php
+ * /local/modules/oofix.xmlupd/install/tools/install_activities.php
  *
  * После успеха удалите этот файл или ограничьте доступ.
  */
@@ -19,24 +19,24 @@ if (!$USER->IsAdmin()) {
     $APPLICATION->AuthForm('Только для администратора');
 }
 
-$moduleId = 'ooofix.xmlupd';
-$source = $_SERVER['DOCUMENT_ROOT'] . '/local/modules/ooofix.xmlupd/install/activities/ooofixxmlupdgenerate';
+$moduleId = 'oofix.xmlupd';
+$source = $_SERVER['DOCUMENT_ROOT'] . '/local/modules/oofix.xmlupd/install/activities/oofixxmlupdgenerate';
 
 header('Content-Type: text/html; charset=utf-8');
 
 if (!is_dir($source)) {
     echo '<p style="color:red">Не найден исходник: ' . htmlspecialchars($source) . '</p>';
-    echo '<p>Сначала скопируйте модуль ooofix.xmlupd на сервер.</p>';
+    echo '<p>Сначала скопируйте модуль oofix.xmlupd на сервер.</p>';
     require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/epilog_after.php';
     return;
 }
 
 $targets = [
-    $_SERVER['DOCUMENT_ROOT'] . '/local/activities/ooofixxmlupdgenerate',
-    $_SERVER['DOCUMENT_ROOT'] . '/bitrix/activities/ooofixxmlupdgenerate',
+    $_SERVER['DOCUMENT_ROOT'] . '/local/activities/oofixxmlupdgenerate',
+    $_SERVER['DOCUMENT_ROOT'] . '/bitrix/activities/oofixxmlupdgenerate',
 ];
 
-echo '<h1>Установка activity ooofixxmlupdgenerate</h1><ul>';
+echo '<h1>Установка activity oofixxmlupdgenerate</h1><ul>';
 
 foreach ($targets as $target) {
     $parent = dirname($target);
@@ -51,7 +51,7 @@ foreach ($targets as $target) {
 
     CopyDirFiles($source, $target, true, true);
 
-    if (is_file($target . '/ooofixxmlupdgenerate.php')) {
+    if (is_file($target . '/oofixxmlupdgenerate.php')) {
         echo '<li style="color:green">OK: ' . htmlspecialchars($target) . '</li>';
     } else {
         echo '<li style="color:red">Ошибка копирования в: ' . htmlspecialchars($target) . '</li>';

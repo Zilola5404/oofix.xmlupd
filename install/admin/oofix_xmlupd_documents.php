@@ -3,10 +3,10 @@
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_admin_before.php';
 
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Admin\ModuleTableHealth;
-use Ooofix\Xmlupd\DocumentRegistry;
+use Oofix\Xmlupd\Admin\ModuleTableHealth;
+use Oofix\Xmlupd\DocumentRegistry;
 
-$moduleId = 'ooofix.xmlupd';
+$moduleId = 'oofix.xmlupd';
 
 if ($APPLICATION->GetGroupRight($moduleId) < 'R') {
     $APPLICATION->AuthForm('Доступ запрещён');
@@ -37,7 +37,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_admin_a
     Тип: <input type="text" name="entity_type" value="<?= htmlspecialcharsbx($entityType) ?>" size="12" placeholder="deal">
     ID: <input type="text" name="entity_id" value="<?= $entityId > 0 ? $entityId : '' ?>" size="8">
     <input type="submit" value="Фильтр" class="adm-btn">
-    <a href="/bitrix/admin/settings.php?mid=ooofix.xmlupd&lang=<?= LANGUAGE_ID ?>">Настройки модуля</a>
+    <a href="/bitrix/admin/settings.php?mid=oofix.xmlupd&lang=<?= LANGUAGE_ID ?>">Настройки модуля</a>
 </form>
 <br>
 

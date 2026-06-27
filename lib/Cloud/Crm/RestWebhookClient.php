@@ -1,11 +1,11 @@
 <?php
 
-namespace Ooofix\Xmlupd\Cloud\Crm;
+namespace Oofix\Xmlupd\Cloud\Crm;
 
 use Bitrix\Main\Web\HttpClient;
 use Bitrix\Main\Web\Json;
-use Ooofix\Xmlupd\Config;
-use Ooofix\Xmlupd\Logger;
+use Oofix\Xmlupd\Config;
+use Oofix\Xmlupd\Logger;
 
 /** Вызов REST через входящий webhook (облако B24). */
 final class RestWebhookClient

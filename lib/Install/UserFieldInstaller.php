@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
 use Bitrix\Crm\Service\Container;
 use Bitrix\Main\Loader;

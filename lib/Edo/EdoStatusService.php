@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Edo;
+namespace Oofix\Xmlupd\Edo;
 
-use Ooofix\Xmlupd\Automation\TriggerService;
-use Ooofix\Xmlupd\DocumentRegistry;
-use Ooofix\Xmlupd\DocumentStatus;
+use Oofix\Xmlupd\Automation\TriggerService;
+use Oofix\Xmlupd\DocumentRegistry;
+use Oofix\Xmlupd\DocumentStatus;
 
 /** Обновление статуса ЭДО и запуск CRM-триггеров (заготовка XMLDOC-24). */
 final class EdoStatusService

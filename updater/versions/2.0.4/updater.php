@@ -4,7 +4,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
     die();
 }
 
-$moduleId = 'ooofix.xmlupd';
+$moduleId = 'oofix.xmlupd';
 
 if (!class_exists(\Bitrix\Main\ModuleManager::class) || !\Bitrix\Main\ModuleManager::isModuleInstalled($moduleId)) {
     return;

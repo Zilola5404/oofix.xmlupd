@@ -1,11 +1,11 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use DOMDocument;
-use Ooofix\Xmlupd\Xml\XsdErrorFormatter;
-use Ooofix\Xmlupd\Xml\XsdSchemaRegistry;
-use Ooofix\Xmlupd\Xml\XmlValidationException;
+use Oofix\Xmlupd\Xml\XsdErrorFormatter;
+use Oofix\Xmlupd\Xml\XsdSchemaRegistry;
+use Oofix\Xmlupd\Xml\XmlValidationException;
 
 /**
  * XSD-валидация XML УПД по официальным схемам ФНС (локально в config/schemas).

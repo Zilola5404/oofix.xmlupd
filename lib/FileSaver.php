@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
-use Ooofix\Xmlupd\Crm\CrmEntityWriter;
-use Ooofix\Xmlupd\Crm\DiskStorage;
-use Ooofix\Xmlupd\Crm\TimelinePublisher;
+use Oofix\Xmlupd\Crm\CrmEntityWriter;
+use Oofix\Xmlupd\Crm\DiskStorage;
+use Oofix\Xmlupd\Crm\TimelinePublisher;
 
 /**
  * Сохранение XML.

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Contract;
+namespace Oofix\Xmlupd\Contract;
 
 interface DocumentBuilderInterface
 {

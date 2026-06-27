@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Contract;
+namespace Oofix\Xmlupd\Contract;
 
 /** Результат операции генерации */
 interface GenerateResultInterface

@@ -1,10 +1,10 @@
 <?php
 
-namespace Ooofix\Xmlupd\Automation;
+namespace Oofix\Xmlupd\Automation;
 
-use Ooofix\Xmlupd\Crm\CrmAdapterFactory;
-use Ooofix\Xmlupd\DocumentTypeRegistry;
-use Ooofix\Xmlupd\Logger;
+use Oofix\Xmlupd\Crm\CrmAdapterFactory;
+use Oofix\Xmlupd\DocumentTypeRegistry;
+use Oofix\Xmlupd\Logger;
 
 /** Запуск триггеров CRM автоматизации. */
 final class TriggerService

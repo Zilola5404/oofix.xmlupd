@@ -1,13 +1,13 @@
 <?php
 
-namespace Ooofix\Xmlupd\Cloud\Crm;
+namespace Oofix\Xmlupd\Cloud\Crm;
 
 use Bitrix\Crm\Service\Container;
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\Crm\CrmEntityWriter;
-use Ooofix\Xmlupd\DataCollector;
-use Ooofix\Xmlupd\Install\UserFieldInstaller;
-use Ooofix\Xmlupd\Logger;
+use Oofix\Xmlupd\Crm\CrmEntityWriter;
+use Oofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\Install\UserFieldInstaller;
+use Oofix\Xmlupd\Logger;
 
 /** Запись UF_UPD_FILE через CRM Service API (облако). */
 final class CloudCrmEntityWriter

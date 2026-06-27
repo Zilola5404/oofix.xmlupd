@@ -1,8 +1,8 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
-use Ooofix\Xmlupd\Contract\GenerateResultInterface;
+use Oofix\Xmlupd\Contract\GenerateResultInterface;
 
 class GenerateResult implements GenerateResultInterface
 {

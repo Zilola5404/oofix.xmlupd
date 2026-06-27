@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Xml;
+namespace Oofix\Xmlupd\Xml;
 
 /**
  * Потоковая генерация XML через ext-xmlwriter с fallback на DOMDocument (ext-dom).

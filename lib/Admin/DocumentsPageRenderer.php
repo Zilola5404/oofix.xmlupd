@@ -1,9 +1,9 @@
 <?php
 
-namespace Ooofix\Xmlupd\Admin;
+namespace Oofix\Xmlupd\Admin;
 
-use Ooofix\Xmlupd\DocumentRegistry;
-use Ooofix\Xmlupd\Portal\PortalRoutes;
+use Oofix\Xmlupd\DocumentRegistry;
+use Oofix\Xmlupd\Portal\PortalRoutes;
 
 /** Публичная страница «Документы». */
 final class DocumentsPageRenderer

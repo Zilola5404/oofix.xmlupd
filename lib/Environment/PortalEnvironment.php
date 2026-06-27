@@ -1,13 +1,13 @@
 <?php
 
-namespace Ooofix\Xmlupd\Environment;
+namespace Oofix\Xmlupd\Environment;
 
 use Bitrix\Main\Config\Option;
 use Bitrix\Main\ModuleManager;
-use Ooofix\Xmlupd\Cloud\CloudGenerateRuntime;
-use Ooofix\Xmlupd\Config;
-use Ooofix\Xmlupd\ModuleInfo;
-use Ooofix\Xmlupd\Install\InstallEnvironment;
+use Oofix\Xmlupd\Cloud\CloudGenerateRuntime;
+use Oofix\Xmlupd\Config;
+use Oofix\Xmlupd\ModuleInfo;
+use Oofix\Xmlupd\Install\InstallEnvironment;
 
 /** Определение типа портала: облако / коробка. */
 final class PortalEnvironment

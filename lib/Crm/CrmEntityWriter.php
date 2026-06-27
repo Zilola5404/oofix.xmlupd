@@ -1,12 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd\Crm;
+namespace Oofix\Xmlupd\Crm;
 
 use Bitrix\Crm\Service\Container;
 use Bitrix\Main\Loader;
-use Ooofix\Xmlupd\DataCollector;
-use Ooofix\Xmlupd\Install\UserFieldInstaller;
-use Ooofix\Xmlupd\Logger;
+use Oofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\Install\UserFieldInstaller;
+use Oofix\Xmlupd\Logger;
 
 /** Запись UF_UPD_FILE в карточку CRM (коробка: CCrmDeal + Factory для СП). */
 final class CrmEntityWriter

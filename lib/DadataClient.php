@@ -1,12 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 use Bitrix\Crm\AddressTable;
 use Bitrix\Main\Application;
 use Bitrix\Main\Web\HttpClient;
 use Bitrix\Main\Web\Json;
-use Ooofix\Xmlupd\Address\RequisiteAddressResolver;
+use Oofix\Xmlupd\Address\RequisiteAddressResolver;
 
 /**
  * Обогащение реквизитов через DaData по ИНН.

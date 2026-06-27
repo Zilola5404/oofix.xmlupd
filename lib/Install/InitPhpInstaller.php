@@ -1,12 +1,12 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
 /** Подключение меню портала через /local/php_interface/init.php (резерв для Bitrix24). */
 final class InitPhpInstaller
 {
-    public const MARKER = 'OOOFIX_XMLUPD_INIT';
-    public const INCLUDE_FILE = '/local/php_interface/include/ooofix_xmlupd_init.php';
+    public const MARKER = 'OOFIX_XMLUPD_INIT';
+    public const INCLUDE_FILE = '/local/php_interface/include/oofix_xmlupd_init.php';
 
     public static function install(): void
     {
@@ -63,7 +63,7 @@ final class InitPhpInstaller
 <?php
 
 use Bitrix\Main\EventManager;
-use Ooofix\Xmlupd\Event\PublicMenu;
+use Oofix\Xmlupd\Event\PublicMenu;
 
 if (!class_exists(EventManager::class)) {
     return;
@@ -73,7 +73,7 @@ $manager = EventManager::getInstance();
 $manager->registerEventHandler(
     'main',
     'OnBuildMenu',
-    'ooofix.xmlupd',
+    'oofix.xmlupd',
     PublicMenu::class,
     'onBuildMenu'
 );

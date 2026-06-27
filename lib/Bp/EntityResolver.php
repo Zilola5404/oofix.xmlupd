@@ -1,9 +1,9 @@
 <?php
 
-namespace Ooofix\Xmlupd\Bp;
+namespace Oofix\Xmlupd\Bp;
 
-use Ooofix\Xmlupd\Config;
-use Ooofix\Xmlupd\DataCollector;
+use Oofix\Xmlupd\Config;
+use Oofix\Xmlupd\DataCollector;
 
 /** Определение сущности CRM из контекста бизнес-процесса / робота */
 final class EntityResolver

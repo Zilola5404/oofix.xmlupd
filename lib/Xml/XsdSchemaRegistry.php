@@ -1,8 +1,8 @@
 <?php
 
-namespace Ooofix\Xmlupd\Xml;
+namespace Oofix\Xmlupd\Xml;
 
-use Ooofix\Xmlupd\Config;
+use Oofix\Xmlupd\Config;
 
 /** Локальные XSD-схемы ФНС/Диадок по версии формата УПД (без обращений в интернет). */
 final class XsdSchemaRegistry

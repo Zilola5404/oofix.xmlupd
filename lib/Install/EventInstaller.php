@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
 use Bitrix\Main\EventManager;
 
@@ -12,11 +12,11 @@ final class EventInstaller
         $manager = EventManager::getInstance();
 
         $handlers = [
-            ['main', 'OnProlog', 'Ooofix\\Xmlupd\\Event\\Ui', 'onProlog'],
-            ['main', 'OnEpilog', 'Ooofix\\Xmlupd\\Event\\Ui', 'onEpilog'],
-            ['main', 'OnBuildGlobalMenu', 'Ooofix\\Xmlupd\\Event\\AdminMenu', 'onBuildGlobalMenu'],
-            ['main', 'OnBuildMenu', 'Ooofix\\Xmlupd\\Event\\PublicMenu', 'onBuildMenu'],
-            ['crm', 'OnAfterCrmControlPanelBuild', 'Ooofix\\Xmlupd\\Event\\CrmMenu', 'onAfterCrmControlPanelBuild'],
+            ['main', 'OnProlog', 'Oofix\\Xmlupd\\Event\\Ui', 'onProlog'],
+            ['main', 'OnEpilog', 'Oofix\\Xmlupd\\Event\\Ui', 'onEpilog'],
+            ['main', 'OnBuildGlobalMenu', 'Oofix\\Xmlupd\\Event\\AdminMenu', 'onBuildGlobalMenu'],
+            ['main', 'OnBuildMenu', 'Oofix\\Xmlupd\\Event\\PublicMenu', 'onBuildMenu'],
+            ['crm', 'OnAfterCrmControlPanelBuild', 'Oofix\\Xmlupd\\Event\\CrmMenu', 'onAfterCrmControlPanelBuild'],
         ];
 
         foreach ($handlers as [$fromModule, $event, $class, $method]) {

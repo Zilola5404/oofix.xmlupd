@@ -1,9 +1,9 @@
 <?php
 
-namespace Ooofix\Xmlupd\Documents\Upd;
+namespace Oofix\Xmlupd\Documents\Upd;
 
-use Ooofix\Xmlupd\Address\RegionCodeResolver;
-use Ooofix\Xmlupd\ValidationMessages;
+use Oofix\Xmlupd\Address\RegionCodeResolver;
+use Oofix\Xmlupd\ValidationMessages;
 
 /** Проверка обязательных полей и арифметики сумм перед генерацией XML */
 class UpdValidator

@@ -1,6 +1,6 @@
 <?php
 
-namespace Ooofix\Xmlupd\Event;
+namespace Oofix\Xmlupd\Event;
 
 use Bitrix\Main\EventResult;
 

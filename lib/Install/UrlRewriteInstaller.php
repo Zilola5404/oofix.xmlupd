@@ -1,11 +1,11 @@
 <?php
 
-namespace Ooofix\Xmlupd\Install;
+namespace Oofix\Xmlupd\Install;
 
 use Bitrix\Main\UrlRewriter;
-use Ooofix\Xmlupd\Portal\PortalRoutes;
+use Oofix\Xmlupd\Portal\PortalRoutes;
 
-/** Маршруты раздела /crm/ooofix_xmlupd/ и legacy-пути. */
+/** Маршруты раздела /crm/oofix_xmlupd/ и legacy-пути. */
 final class UrlRewriteInstaller
 {
     /** @return list<array{id: string, condition: string, path: string}> */
@@ -14,10 +14,10 @@ final class UrlRewriteInstaller
         $base = PortalRoutes::MODULE_PUBLIC_REL;
 
         return array_merge(
-            self::sectionRules('/crm/ooofix_xmlupd', 'ooofix.xmlupd.portal', $base),
-            self::sectionRules('/crm/ooofix_vendor_xml', 'ooofix.xmlupd.portal.legacy.vendor', $base),
-            self::sectionRules('/crm/xml_documents', 'ooofix.xmlupd.portal.legacy.crm', $base),
-            self::sectionRules('/xml_documents', 'ooofix.xmlupd.portal.legacy', $base),
+            self::sectionRules('/crm/oofix_xmlupd', 'oofix.xmlupd.portal', $base),
+            self::sectionRules('/crm/ooofix_vendor_xml', 'oofix.xmlupd.portal.legacy.vendor', $base),
+            self::sectionRules('/crm/xml_documents', 'oofix.xmlupd.portal.legacy.crm', $base),
+            self::sectionRules('/xml_documents', 'oofix.xmlupd.portal.legacy', $base),
         );
     }
 
@@ -101,19 +101,19 @@ final class UrlRewriteInstaller
         }
 
         $legacyIds = [
-            'ooofix.xmlupd.portal.documents',
-            'ooofix.xmlupd.portal.settings',
-            'ooofix.xmlupd.portal.logs',
-            'ooofix.xmlupd.portal.root',
-            'ooofix.xmlupd.portal.legacy.crm.documents',
-            'ooofix.xmlupd.portal.legacy.crm.settings',
-            'ooofix.xmlupd.portal.legacy.crm.logs',
-            'ooofix.xmlupd.portal.legacy.crm.root',
-            'ooofix.xmlupd.portal.legacy.documents',
-            'ooofix.xmlupd.portal.legacy.settings',
-            'ooofix.xmlupd.portal.legacy.logs',
-            'ooofix.xmlupd.portal.legacy.root',
-            'ooofix.xmlupd.crm.legacy',
+            'oofix.xmlupd.portal.documents',
+            'oofix.xmlupd.portal.settings',
+            'oofix.xmlupd.portal.logs',
+            'oofix.xmlupd.portal.root',
+            'oofix.xmlupd.portal.legacy.crm.documents',
+            'oofix.xmlupd.portal.legacy.crm.settings',
+            'oofix.xmlupd.portal.legacy.crm.logs',
+            'oofix.xmlupd.portal.legacy.crm.root',
+            'oofix.xmlupd.portal.legacy.documents',
+            'oofix.xmlupd.portal.legacy.settings',
+            'oofix.xmlupd.portal.legacy.logs',
+            'oofix.xmlupd.portal.legacy.root',
+            'oofix.xmlupd.crm.legacy',
         ];
 
         foreach (self::siteIds() as $siteId) {

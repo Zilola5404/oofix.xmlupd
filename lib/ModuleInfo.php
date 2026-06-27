@@ -1,11 +1,11 @@
 <?php
 
-namespace Ooofix\Xmlupd;
+namespace Oofix\Xmlupd;
 
 /** Версия и метаданные модуля */
 final class ModuleInfo
 {
-    public const MODULE_ID = 'ooofix.xmlupd';
+    public const MODULE_ID = 'oofix.xmlupd';
     public const MODULE_TITLE = 'Генерация XML (УПД)';
     public const MODULE_DESCRIPTION = 'Формирование XML УПД из CRM: автоопределение коробка / облако Bitrix24';
     public const PARTNER_NAME = 'ООО "РЕШЕНИЕ"';

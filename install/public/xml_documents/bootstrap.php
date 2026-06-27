@@ -6,7 +6,7 @@ if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true) {
     require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 }
 
-$moduleId = 'ooofix.xmlupd';
+$moduleId = 'oofix.xmlupd';
 
 if (!Loader::includeModule($moduleId)) {
     $candidates = [
